@@ -1,0 +1,29 @@
+[project]
+name = "geospatial-api-client"
+version = "0.1.0"
+description = "Python client and CLI for batch enrichment of geospatial coordinates using administrative region and elevation APIs"
+readme = "README.md"
+authors = [
+    { name = "dinopinkk0-oss", email = "dinopinkk0@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+geospatial-api-client = "geospatial_api_client.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
