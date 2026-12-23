@@ -208,45 +208,35 @@ jadi byte HTML peta bisa berbeda antar-jalankan; angka dan berkas data tetap sam
 
 **1. Apa beda `/locate`, `/search`, dan `/regions`?**
 
-- `/locate` adalah **reverse geocoding**: masukannya koordinat (`lat`, `lon`),
-  keluarannya wilayah yang memuat titik itu (`matched_level`, `hierarchy` level
-  0–4, dan `boundary_status`). Dipakai untuk memberi kode wilayah pada daftar
-  koordinat.
-- `/search` adalah **pencarian wilayah berdasarkan nama** (`q`, opsional `level`),
-  keluarannya daftar wilayah yang namanya cocok.
-- `/regions` adalah **enumerasi wilayah berdasarkan struktur** (`level`, `parent`,
-  `page`, `limit`), sedangkan `/regions/{code}` mengambil detail satu wilayah.
-  Dipakai untuk menelusuri semua kecamatan/desa di bawah satu kabupaten/kota.
+- `/locate` — mencari wilayah dari titik koordinat (`lat`, `lon`), misalnya untuk
+  tahu suatu titik ada di kelurahan, kecamatan, kabupaten/kota, dan provinsi mana.
+- `/search` — mencari wilayah berdasarkan kata kunci nama, misalnya ingin tahu
+  lokasi Kota Jogja bisa mengetik "Yogyakarta".
+- `/regions` — mengambil daftar wilayah secara berurutan per tingkat (`level`) dan
+  per induk (`parent`), lengkap dengan pembagian halamannya.
 
 **2. Mengapa `code` harus selalu dibaca bersama versi rilis?**
 
-Karena `code`, nama, dan batas wilayah adalah bagian dari **snapshot rilis**
-tertentu. Kode yang sama bisa berubah makna atau atributnya antar-rilis (pemekaran,
-koreksi kode, perubahan polygon), sehingga kode tanpa versi tidak bisa
-direproduksi atau dibandingkan. Program mengambil `version` dari `/v1/releases`,
-mengirimnya sebagai `release` ke semua request, dan menuliskannya di setiap baris
-CSV/GeoJSON, `ringkasan_wilayah.json`, serta `metadata.json`.
+Karena kode, nama, dan batas wilayah bisa berubah antar-rilis, misalnya akibat
+pemekaran wilayah atau perbaikan data. Dengan selalu menyertakan versi rilisnya,
+jadi jelas kode itu mengacu ke data yang mana dan hasilnya tetap sama kalau skrip
+dijalankan ulang nanti.
 
 **3. Mengapa `/locate` bisa berhenti di `matched_level: 3`?**
 
-`matched_level` adalah **level terdalam yang berhasil dicocokkan**, bukan jaminan
-selalu level 4. Titik bisa berhenti di kecamatan (level 3) bila desa/kelurahan di
-area itu belum punya polygon (`has_boundary = false`) atau titik berada di bagian
-kecamatan yang tidak tercakup polygon desa. Program tetap menulis level 0–3 dan
-membiarkan kolom level 4 kosong untuk titik tersebut.
+Karena `matched_level` menunjukkan tingkat wilayah paling dalam yang berhasil
+dicocokkan lewat batas (polygon). Kalau berhenti di 3 (kecamatan), berarti
+desa/kelurahan di titik tersebut belum punya polygon atau titiknya jatuh di luar
+polygon desa yang ada, jadi pencocokannya cukup sampai tingkat kecamatan.
 
 **4. Apa beda error `boundary_unavailable`, `outside_coverage`, dan `not_found`?**
 
-Ketiganya bisa berstatus HTTP 404, tetapi artinya berbeda:
-
-- `boundary_unavailable` — wilayahnya **ada**, tetapi polygon/batasnya tidak
-  tersedia di rilis itu (mis. `has_boundary = false`). Wilayah tetap valid; cukup
-  lewati permintaan boundary.
-- `outside_coverage` — **koordinat** tidak berada di area yang dicakup rilis (mis.
-  di laut atau di luar wilayah data). Ini error per titik pada `/locate`; baris
-  tetap dicatat sebagai `gagal` dan proses lanjut.
-- `not_found` — **resource/kode** yang diminta tidak ada di rilis tersebut,
-  biasanya karena kode salah. Ini menandakan masalah input, bukan kualitas batas.
+- `boundary_unavailable` — wilayahnya ada, tapi data polygon batasnya belum
+  tersedia di rilis itu.
+- `outside_coverage` — titik koordinat berada di luar area cakupan data (misalnya
+  di laut atau di luar wilayah Indonesia).
+- `not_found` — kode atau data wilayah yang dicari memang tidak ada di rilis
+  tersebut (biasanya karena salah kode).
 
 ## Struktur proyek
 
