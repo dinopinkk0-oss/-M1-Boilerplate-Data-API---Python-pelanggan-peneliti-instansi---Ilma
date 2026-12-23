@@ -1,5 +1,29 @@
 # Tugas 3 — Data Analyst (Python) | HI Spatial Geo API
 
+## Jawaban pertanyaan pemahaman
+
+**1. Apa beda /locate, /search, dan /regions?**
+
+- /locate: mencari wilayah dari titik koordinat (lat,lon), misalnya untuk tahu dimana suatu titik ada di kelurahan, kecamatan, kabupaten/kota, dan provinsi mana.
+- /search: mencari wilayah berdasarkan kata kunci nama, misalnya jika ingin tahu lokasi kota Jogja bisa dengan mengetik "Yogyakarta".
+- /regions: mengambil daftar wilayah secara berurutan per tingkat (level) dan per induk (parent), lengkap dengan pembagian halamannya.
+
+**2. Mengapa code harus selalu dibaca bersama versi rilis?**
+
+Karena kode, nama, dan batas wilayah itu bisa berubah antar-rilis, misalnya akibat pemekaran wilayah atau perbaikan data. Dengan selalu menyertakan versi rilisnya jadi bakal jelas kode itu mengacu ke data yang mana dan hasilnya tetap sama kalau skrip dijalankan ulang nanti.
+
+**3. Mengapa /locate bisa berhenti di matched_level: 3?**
+
+Karena matched_level menunjukkan tingkat wilayah paling dalam yang berhasil dicocokkan lewat batas (polygon). Kalau berhenti di 3 (kecamatan), berarti desa/kelurahan di titik tersebut belum punya polygon atau titiknya jatuh di luar polygon desa yang ada, jadi pencocokannya cukup sampai tingkat kecamatan.
+
+**4. Apa beda error boundary_unavailable, outside_coverage, dan not_found?**
+
+- boundary_unavailable: wilayahnya ada, tapi data polygon batasnya belum tersedia di rilis itu.
+- outside_coverage: titik koordinat berada di luar area cakupan data (misalnya di laut atau di luar wilayah Indonesia).
+- not_found: kode atau data wilayah yang dicari memang tidak ada di rilis tersebut (biasanya karena salah kode).
+
+## Ringkasan program
+
 Boilerplate satu file (`main.py`) untuk:
 
 1. memilih dan **mengunci satu rilis** dari `/releases`;
@@ -203,40 +227,6 @@ angka dan berkas data yang identik:
 
 Catatan: HTML peta memakai ID internal Leaflet yang dibuat acak oleh `folium`,
 jadi byte HTML peta bisa berbeda antar-jalankan; angka dan berkas data tetap sama.
-
-## Jawaban pertanyaan pemahaman
-
-**1. Apa beda `/locate`, `/search`, dan `/regions`?**
-
-- `/locate` — mencari wilayah dari titik koordinat (`lat`, `lon`), misalnya untuk
-  tahu suatu titik ada di kelurahan, kecamatan, kabupaten/kota, dan provinsi mana.
-- `/search` — mencari wilayah berdasarkan kata kunci nama, misalnya ingin tahu
-  lokasi Kota Jogja bisa mengetik "Yogyakarta".
-- `/regions` — mengambil daftar wilayah secara berurutan per tingkat (`level`) dan
-  per induk (`parent`), lengkap dengan pembagian halamannya.
-
-**2. Mengapa `code` harus selalu dibaca bersama versi rilis?**
-
-Karena kode, nama, dan batas wilayah bisa berubah antar-rilis, misalnya akibat
-pemekaran wilayah atau perbaikan data. Dengan selalu menyertakan versi rilisnya,
-jadi jelas kode itu mengacu ke data yang mana dan hasilnya tetap sama kalau skrip
-dijalankan ulang nanti.
-
-**3. Mengapa `/locate` bisa berhenti di `matched_level: 3`?**
-
-Karena `matched_level` menunjukkan tingkat wilayah paling dalam yang berhasil
-dicocokkan lewat batas (polygon). Kalau berhenti di 3 (kecamatan), berarti
-desa/kelurahan di titik tersebut belum punya polygon atau titiknya jatuh di luar
-polygon desa yang ada, jadi pencocokannya cukup sampai tingkat kecamatan.
-
-**4. Apa beda error `boundary_unavailable`, `outside_coverage`, dan `not_found`?**
-
-- `boundary_unavailable` — wilayahnya ada, tapi data polygon batasnya belum
-  tersedia di rilis itu.
-- `outside_coverage` — titik koordinat berada di luar area cakupan data (misalnya
-  di laut atau di luar wilayah Indonesia).
-- `not_found` — kode atau data wilayah yang dicari memang tidak ada di rilis
-  tersebut (biasanya karena salah kode).
 
 ## Struktur proyek
 
