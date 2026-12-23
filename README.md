@@ -5,7 +5,8 @@ Boilerplate satu file (`main.py`) untuk:
 1. memilih dan **mengunci satu rilis** dari `/releases`;
 2. menelusuri **seluruh kecamatan dan desa/kelurahan** di bawah satu kabupaten/kota
    memakai `/regions` per tingkat (`parent` hanya menyaring anak langsung);
-3. membuat **ringkasan jumlah unit per level/type** dan persentase `has_boundary`;
+3. membuat **ringkasan jumlah unit per level/type** dan persentase `has_boundary`,
+   serta menulis **tabel seluruh unit wilayah** (`wilayah.csv`);
 4. melakukan **reverse geocoding massal** dari CSV (`id,lat,lon`) memakai `/locate`;
 5. menulis **CSV, GeoJSON, ringkasan JSON, grafik HTML, dan peta HTML**;
 6. mencatat titik yang gagal (mis. di laut) tanpa menghentikan proses.
@@ -75,6 +76,9 @@ dalam hitungan detik. Untuk mengunci rilis secara eksplisit:
 uv run main.py --release 2027.Q1 --kabupaten 34.71
 ```
 
+`HISPATIAL_BASE_URL` sebaiknya berakhiran `/v1` (sesuai kontrak). Kalau lupa,
+klien menambahkan `/v1` otomatis dan mencatat peringatan di log.
+
 Opsi lain: `--no-cache`, `--refresh-cache`, `--min-interval`, `--max-retries`,
 `--retry-wait`, `--timeout`, `--log-level`. Lihat `uv run main.py --help`.
 
@@ -93,29 +97,41 @@ output, atau pesan error. `.env.example` hanya berisi placeholder.
 
 ## Endpoint yang dipakai
 
-Kontrak acuan: [`docs/openapi.json`](docs/openapi.json) (HI Spatial Geo API v0.3.0).
+Kontrak acuan: [`docs/openapi.json`](docs/openapi.json) — HI Spatial Geo API
+**v0.3.0** (8 path). Kontrak live juga tersedia di
+`https://sandbox-api.hispatial.id/openapi.json`. Path di bawah ini persis seperti
+kontrak (berawalan `/v1`); `HISPATIAL_BASE_URL` sudah memuat `/v1`, dan klien
+menambahkan `/v1` otomatis bila belum ada.
 
-| Endpoint | Parameter | Fungsi |
+| Endpoint (sesuai openapi.json) | Parameter | Fungsi |
 |---|---|---|
-| `GET /releases` | — | Memilih rilis; diambil `version` + `released_at` |
-| `GET /regions/34.71` | `release` | Detail kabupaten/kota, centroid, `has_boundary` |
-| `GET /regions` | `level=3&parent=34.71&page=&limit=500&release=` | Semua kecamatan |
-| `GET /regions` | `level=4&parent=<kecamatan>&page=&limit=500&release=` | Semua desa/kelurahan per kecamatan |
-| `GET /regions/34.71/boundary` | `release` | Hanya dipanggil setelah `has_boundary = true`; mengambil `boundary_status` |
-| `GET /locate` | `lat&lon&release` | Reverse geocoding 60 titik, satu per satu |
+| `GET /v1/releases` | — | Memilih rilis; diambil `version` + `released_at` |
+| `GET /v1/regions/{code}` | `release` | Detail kabupaten/kota, `centroid`, `bbox`, `has_boundary` |
+| `GET /v1/regions` | `level=3&parent=34.71&page=&limit=500&release=` | Semua kecamatan |
+| `GET /v1/regions` | `level=4&parent=<kecamatan>&page=&limit=500&release=` | Semua desa/kelurahan per kecamatan |
+| `GET /v1/regions/{code}/boundary` | `release` | Hanya dipanggil setelah `has_boundary = true`; mengambil `boundary_status` |
+| `GET /v1/locate` | `lat`, `lon`, `release` | Reverse geocoding 60 titik, satu per satu |
 
-Tidak dipakai: `/v1/wilayah/*`, parameter `?geometry=`, `/elevation`,
-`/poi/nearby`. Tugas ini tidak membutuhkan elevasi/POI, dan endpoint lama
-dilarang oleh aturan tugas.
+Endpoint yang **tersedia di kontrak tetapi tidak dipakai**:
+
+- `GET /v1/regions/{code}/children` — alternatif untuk anak langsung; tidak dipakai
+  karena di kontrak tidak punya `pagination`, sedangkan tugas meminta penelusuran
+  `/v1/regions` per tingkat.
+- `GET /v1/boundaries` — tidak perlu menarik semua polygon secara massal.
+- `GET /v1/search` — tidak perlu pencarian berdasarkan nama.
+
+Endpoint lama `/v1/wilayah/*`, parameter `?geometry=`, `/elevation`, dan
+`/poi/nearby` **tidak ada** di kontrak v0.3.0 dan tidak dipakai.
 
 ## Output
 
 ```
 outputs/
 ├── output_lokasi.csv          # 60 baris; kode & nama level 0-4, status batas, rilis
+├── wilayah.csv                # tabel 60 unit: level, kode, nama, tipe, induk, has_boundary
 ├── output_lokasi.geojson      # 60 Feature; attribution/disclaimer di level atas
 ├── ringkasan_wilayah.json     # jumlah per level/type, % has_boundary, per kecamatan
-├── metadata.json              # rilis, attribution, disclaimer, cek baris, SHA-256
+├── metadata.json              # rilis, openapi_version, attribution, disclaimer, cek baris, SHA-256
 ├── grafik_kelengkapan.html    # grafik % polygon per kecamatan (interaktif)
 └── peta_lokasi.html           # peta titik berhasil/gagal + popup level 0-4
 
@@ -145,13 +161,13 @@ Setiap output yang menampilkan data menyertakan `meta.attribution`,
 ## Asumsi bentuk respons (sandbox v0.3.0, rilis 2027.Q1)
 
 - Respons sukses memuat `data` dan `meta`. `meta.attribution` berupa array,
-  `meta.disclaimer` berupa string.
-- `/regions` mengembalikan `data` (array) + `pagination` (`page`, `limit`, `total`).
+  `meta.disclaimer` berupa string, dan `meta.request_id` unik per request.
+- `/v1/regions` mengembalikan `data` (array) + `pagination` (`page`, `limit`, `total`).
   `parent` hanya menyaring anak langsung, sehingga desa ditelusuri per kecamatan.
-- `/locate` mengembalikan `data.point`, `matched_level`, `boundary_status`, dan
+- `/v1/locate` mengembalikan `data.point`, `matched_level`, `boundary_status`, dan
   `hierarchy` level 0–4. Titik di luar cakupan mengembalikan **HTTP 404**
   `error.code = outside_coverage` (bukan HTTP 200 `data: null`).
-- `/regions/{code}/boundary` mengembalikan GeoJSON Feature; status batas ada di
+- `/v1/regions/{code}/boundary` mengembalikan GeoJSON Feature; status batas ada di
   `data.properties.quality.boundary_status` (`final`/`indicative`). Endpoint ini
   hanya dipanggil untuk kabupaten/kota yang `has_boundary = true`.
 - Sandbox tidak mengirim header `X-RateLimit-*`, `X-Data-Version`, atau
@@ -181,49 +197,56 @@ angka dan berkas data yang identik:
 | Berkas | SHA-256 |
 |---|---|
 | `output_lokasi.csv` | `239f1064253aae9cd3d987078f14364c89a66cfec76d1cb972b1ae29e7be2205` |
+| `wilayah.csv` | `b4a6be6d31c4c5319a839891efeefb80b23813386394005ccdf6402e3b8a2b10` |
 | `output_lokasi.geojson` | `536f3792c47c9ec49d6c220e145d7e0cbcdf8bfae159690a90a0f02f5b44d570` |
-| `ringkasan_wilayah.json` | `b10583dc2d3e3ba7cfaefb136fefac926d6ea21b097c11ff03fcbd64d202e15b` |
+| `ringkasan_wilayah.json` | `cc728ae0cef841228de726e82e16d0eeac5baceb63c6a0c79118d04003f0b02b` |
 
 Catatan: HTML peta memakai ID internal Leaflet yang dibuat acak oleh `folium`,
 jadi byte HTML peta bisa berbeda antar-jalankan; angka dan berkas data tetap sama.
 
 ## Jawaban pertanyaan pemahaman
 
-**1. Mengapa penelusuran harus per tingkat?**
-`parent` pada `/regions` hanya mengembalikan **anak langsung**. Desa/kelurahan
-bukan anak langsung kabupaten/kota, melainkan anak kecamatan. Jadi urutannya:
-kabupaten/kota → kecamatan (`level=3`) → desa/kelurahan (`level=4`).
+**1. Apa beda `/locate`, `/search`, dan `/regions`?**
 
-**2. Mengapa rilis harus dikunci?**
-Agar seluruh proses memakai versi data yang sama. `version` diambil dari
-`/releases`, lalu dikirim sebagai `release` ke `/regions` dan `/locate`. Klien juga
-memeriksa `meta.release` pada setiap respons; jika berbeda, proses dihentikan.
-Dengan begitu hasil bisa direproduksi dan dibandingkan antar-waktu.
+- `/locate` adalah **reverse geocoding**: masukannya koordinat (`lat`, `lon`),
+  keluarannya wilayah yang memuat titik itu (`matched_level`, `hierarchy` level
+  0–4, dan `boundary_status`). Dipakai untuk memberi kode wilayah pada daftar
+  koordinat.
+- `/search` adalah **pencarian wilayah berdasarkan nama** (`q`, opsional `level`),
+  keluarannya daftar wilayah yang namanya cocok.
+- `/regions` adalah **enumerasi wilayah berdasarkan struktur** (`level`, `parent`,
+  `page`, `limit`), sedangkan `/regions/{code}` mengambil detail satu wilayah.
+  Dipakai untuk menelusuri semua kecamatan/desa di bawah satu kabupaten/kota.
 
-**3. Bagaimana 429 dan kuota ditangani?**
-Program menjaga laju ~29 request/menit. Jika 429 tetap terjadi, klien membaca
-`Retry-After`, menunggu, lalu mengulang. Bila header tidak ada, fallback 60 detik.
-Cache dan deduplikasi koordinat mengurangi request yang tidak perlu.
+**2. Mengapa `code` harus selalu dibaca bersama versi rilis?**
 
-**4. Apa beda `has_boundary` dan `boundary_status`?**
-`has_boundary` menandakan apakah unit wilayah punya polygon. `boundary_status`
-menunjukkan kualitas batas (`final` atau `indicative`). Program memeriksa
-`has_boundary` dulu; boundary hanya diminta untuk unit yang benar-benar punya
-polygon. Pada rilis ini status batas yang diamati adalah `indicative`.
+Karena `code`, nama, dan batas wilayah adalah bagian dari **snapshot rilis**
+tertentu. Kode yang sama bisa berubah makna atau atributnya antar-rilis (pemekaran,
+koreksi kode, perubahan polygon), sehingga kode tanpa versi tidak bisa
+direproduksi atau dibandingkan. Program mengambil `version` dari `/v1/releases`,
+mengirimnya sebagai `release` ke semua request, dan menuliskannya di setiap baris
+CSV/GeoJSON, `ringkasan_wilayah.json`, serta `metadata.json`.
 
-**5. Bagaimana titik gagal diperlakukan?**
-Titik di luar cakupan (mis. laut) tetap ditulis sebagai satu baris dengan
-`status = gagal`, `error_code`, dan `error_message`. Proses lanjut ke titik
-berikutnya. Jumlah baris output selalu sama dengan jumlah baris input (60 = 60).
+**3. Mengapa `/locate` bisa berhenti di `matched_level: 3`?**
 
-**6. Mengapa tidak memakai `/v1/wilayah/*` atau `?geometry=`?**
-Aturan tugas melarang endpoint lama tersebut. Kontrak v0.3.0 memakai `/regions`,
-`/locate`, `/releases`, dan `/regions/{code}/boundary`.
+`matched_level` adalah **level terdalam yang berhasil dicocokkan**, bukan jaminan
+selalu level 4. Titik bisa berhenti di kecamatan (level 3) bila desa/kelurahan di
+area itu belum punya polygon (`has_boundary = false`) atau titik berada di bagian
+kecamatan yang tidak tercakup polygon desa. Program tetap menulis level 0–3 dan
+membiarkan kolom level 4 kosong untuk titik tersebut.
 
-**7. Bagaimana hasil dijamin sama saat dijalankan ulang?**
-Rilis dikunci, data diurutkan berdasarkan kode, urutan CSV mengikuti input,
-tidak ada timestamp di berkas data, dan cache mencegah request berulang. Tiga
-berkas data utama memiliki SHA-256 yang sama pada dua eksekusi.
+**4. Apa beda error `boundary_unavailable`, `outside_coverage`, dan `not_found`?**
+
+Ketiganya bisa berstatus HTTP 404, tetapi artinya berbeda:
+
+- `boundary_unavailable` — wilayahnya **ada**, tetapi polygon/batasnya tidak
+  tersedia di rilis itu (mis. `has_boundary = false`). Wilayah tetap valid; cukup
+  lewati permintaan boundary.
+- `outside_coverage` — **koordinat** tidak berada di area yang dicakup rilis (mis.
+  di laut atau di luar wilayah data). Ini error per titik pada `/locate`; baris
+  tetap dicatat sebagai `gagal` dan proses lanjut.
+- `not_found` — **resource/kode** yang diminta tidak ada di rilis tersebut,
+  biasanya karena kode salah. Ini menandakan masalah input, bukan kualitas batas.
 
 ## Struktur proyek
 
@@ -246,6 +269,10 @@ README.md
 - Contoh ini memilih Kota Yogyakarta karena semua unitnya punya polygon
   (100%). Untuk kabupaten/kota lain, grafik akan menunjukkan variasi
   `has_boundary`.
+- Wilayah dengan `has_boundary = false` tetap dihitung di ringkasan (`wilayah.csv`,
+  tabel per level/type) tetapi **tidak** diminta boundary-nya. Untuk melihat variasi
+  kelengkapan, jalankan dengan kabupaten/kota lain, misalnya
+  `uv run main.py --kabupaten <kode>`.
 - `main.py` tidak memakai endpoint elevasi/POI karena keduanya tidak termasuk
   Tugas 3 dan tidak ada di kontrak v0.3.0.
 - Jalankan `uv run main.py --help` untuk daftar opsi lengkap.

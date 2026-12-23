@@ -14,12 +14,6 @@ INFO: [11/14] 34.71.11 Pakualaman: 2 desa/kelurahan (2 punya polygon)
 INFO: [12/14] 34.71.12 Mergangsan: 3 desa/kelurahan (3 punya polygon)
 INFO: [13/14] 34.71.13 Umbulharjo: 7 desa/kelurahan (7 punya polygon)
 INFO: [14/14] 34.71.14 Kotagede: 3 desa/kelurahan (3 punya polygon)
-INFO: Geocoding 10/60 titik...
-INFO: Geocoding 20/60 titik...
-INFO: Geocoding 30/60 titik...
-INFO: Geocoding 40/60 titik...
-INFO: Geocoding 50/60 titik...
-INFO: Geocoding 60/60 titik...
 Input          : input_lokasi.csv (60 baris)
 Base URL       : https://sandbox-api.hispatial.id/v1
 Cache          : .cache_hispatial
@@ -29,6 +23,7 @@ TUGAS 3 - DATA ANALYST (PYTHON) | HI SPATIAL GEO API
 ==============================================================================
 Rilis dikunci       : 2027.Q1 (2026-12-22)
 Kabupaten/kota      : 34.71
+Kontrak API         : openapi.json v0.3.0 (docs/openapi.json)
 Changelog singkat  : Menambah polygon kecamatan (7.265 dari 7.285) dan desa/kelurahan (83.194 dari 83.762) dari [...]
 Citation rilis     : Kode dan nama wilayah administrasi sesuai Kepmendagri No 300.2.2-2138 Tahun 2025, dihimpun oleh Cahya [...]
 
@@ -70,6 +65,123 @@ Kelengkapan polygon di tingkat kecamatan
 | 34.71.14 | Kotagede     |        3 |             3 |    100.0% |
 +----------+--------------+----------+---------------+-----------+
 Total: 60/60 unit punya polygon (100.0%).
+
+Tabel seluruh unit wilayah (kabupaten/kota, kecamatan, desa/kelurahan)
++----+--------------+------------------+-----------+-----------------+---------+
+| Lv | Kode         | Nama             | Tipe      | Induk           | Polygon |
++----+--------------+------------------+-----------+-----------------+---------+
+|  2 | 34.71        | Kota Yogyakarta  | kota      | -               | ya      |
+|  3 | 34.71.01     | Tegalrejo        | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.01.100 | Kricak           | kelurahan | Tegalrejo       | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.01.100 | Karangwaru       | kelurahan | Tegalrejo       | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.01.100 | Tegalrejo        | kelurahan | Tegalrejo       | ya      |
+|    | 3            |                  |           |                 |         |
+|  4 | 34.71.01.100 | Bener            | kelurahan | Tegalrejo       | ya      |
+|    | 4            |                  |           |                 |         |
+|  3 | 34.71.02     | Jetis            | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.02.100 | Bumijo           | kelurahan | Jetis           | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.02.100 | Cokrodiningratan | kelurahan | Jetis           | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.02.100 | Gowongan         | kelurahan | Jetis           | ya      |
+|    | 3            |                  |           |                 |         |
+|  3 | 34.71.03     | Gondokusuman     | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.03.100 | Demangan         | kelurahan | Gondokusuman    | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.03.100 | Kotabaru         | kelurahan | Gondokusuman    | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.03.100 | Klitren          | kelurahan | Gondokusuman    | ya      |
+|    | 3            |                  |           |                 |         |
+|  4 | 34.71.03.100 | Baciro           | kelurahan | Gondokusuman    | ya      |
+|    | 4            |                  |           |                 |         |
+|  4 | 34.71.03.100 | Terban           | kelurahan | Gondokusuman    | ya      |
+|    | 5            |                  |           |                 |         |
+|  3 | 34.71.04     | Danurejan        | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.04.100 | Suryatmajan      | kelurahan | Danurejan       | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.04.100 | Tegalpanggung    | kelurahan | Danurejan       | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.04.100 | Bausasran        | kelurahan | Danurejan       | ya      |
+|    | 3            |                  |           |                 |         |
+|  3 | 34.71.05     | Gedongtengen     | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.05.100 | Sosromenduran    | kelurahan | Gedongtengen    | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.05.100 | Pringgokusuman   | kelurahan | Gedongtengen    | ya      |
+|    | 2            |                  |           |                 |         |
+|  3 | 34.71.06     | Ngampilan        | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.06.100 | Ngampilan        | kelurahan | Ngampilan       | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.06.100 | Notoprajan       | kelurahan | Ngampilan       | ya      |
+|    | 2            |                  |           |                 |         |
+|  3 | 34.71.07     | Wirobrajan       | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.07.100 | Pakuncen         | kelurahan | Wirobrajan      | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.07.100 | Wirobrajan       | kelurahan | Wirobrajan      | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.07.100 | Patangpuluhan    | kelurahan | Wirobrajan      | ya      |
+|    | 3            |                  |           |                 |         |
+|  3 | 34.71.08     | Mantrijeron      | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.08.100 | Gedongkiwo       | kelurahan | Mantrijeron     | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.08.100 | Suryodiningratan | kelurahan | Mantrijeron     | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.08.100 | Mantrijeron      | kelurahan | Mantrijeron     | ya      |
+|    | 3            |                  |           |                 |         |
+|  3 | 34.71.09     | Kraton           | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.09.100 | Patehan          | kelurahan | Kraton          | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.09.100 | Panembahan       | kelurahan | Kraton          | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.09.100 | Kadipaten        | kelurahan | Kraton          | ya      |
+|    | 3            |                  |           |                 |         |
+|  3 | 34.71.10     | Gondomanan       | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.10.100 | Ngupasan         | kelurahan | Gondomanan      | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.10.100 | Prawirodirjan    | kelurahan | Gondomanan      | ya      |
+|    | 2            |                  |           |                 |         |
+|  3 | 34.71.11     | Pakualaman       | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.11.100 | Purwokinanti     | kelurahan | Pakualaman      | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.11.100 | Gunungketur      | kelurahan | Pakualaman      | ya      |
+|    | 2            |                  |           |                 |         |
+|  3 | 34.71.12     | Mergangsan       | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.12.100 | Keparakan        | kelurahan | Mergangsan      | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.12.100 | Wirogunan        | kelurahan | Mergangsan      | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.12.100 | Brontokusuman    | kelurahan | Mergangsan      | ya      |
+|    | 3            |                  |           |                 |         |
+|  3 | 34.71.13     | Umbulharjo       | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.13.100 | Semaki           | kelurahan | Umbulharjo      | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.13.100 | Muja Muju        | kelurahan | Umbulharjo      | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.13.100 | Tahunan          | kelurahan | Umbulharjo      | ya      |
+|    | 3            |                  |           |                 |         |
+|  4 | 34.71.13.100 | Warungboto       | kelurahan | Umbulharjo      | ya      |
+|    | 4            |                  |           |                 |         |
+|  4 | 34.71.13.100 | Pandeyan         | kelurahan | Umbulharjo      | ya      |
+|    | 5            |                  |           |                 |         |
+|  4 | 34.71.13.100 | Sorosutan        | kelurahan | Umbulharjo      | ya      |
+|    | 6            |                  |           |                 |         |
+|  4 | 34.71.13.100 | Giwangan         | kelurahan | Umbulharjo      | ya      |
+|    | 7            |                  |           |                 |         |
+|  3 | 34.71.14     | Kotagede         | kecamatan | Kota Yogyakarta | ya      |
+|  4 | 34.71.14.100 | Rejowinangun     | kelurahan | Kotagede        | ya      |
+|    | 1            |                  |           |                 |         |
+|  4 | 34.71.14.100 | Prenggan         | kelurahan | Kotagede        | ya      |
+|    | 2            |                  |           |                 |         |
+|  4 | 34.71.14.100 | Purbayan         | kelurahan | Kotagede        | ya      |
+|    | 3            |                  |           |                 |         |
++----+--------------+------------------+-----------+-----------------+---------+INFO: Geocoding 10/60 titik...
+INFO: Geocoding 20/60 titik...
+INFO: Geocoding 30/60 titik...
+INFO: Geocoding 40/60 titik...
+INFO: Geocoding 50/60 titik...
+INFO: Geocoding 60/60 titik...
+
 
 Tabel reverse geocoding (level 0-4; kode lengkap ada di CSV)
 +----+-----------+------------+-----------+-----------------+------------------+--------------+------------------+------------+--------------------+
@@ -213,6 +325,7 @@ Request jaringan: 0; cache hit: 77; retry 429: 0
 ==============================================================================
 OUTPUT
   CSV        : outputs/output_lokasi.csv
+  Wilayah    : outputs/wilayah.csv
   GeoJSON    : outputs/output_lokasi.geojson
   Ringkasan  : outputs/ringkasan_wilayah.json
   Metadata   : outputs/metadata.json
@@ -221,5 +334,6 @@ OUTPUT
 
 Cek jumlah baris: input=60 output=60 (SAMA)
 SHA-256 CSV     : 239f1064253aae9cd3d987078f14364c89a66cfec76d1cb972b1ae29e7be2205
+SHA-256 Wilayah : b4a6be6d31c4c5319a839891efeefb80b23813386394005ccdf6402e3b8a2b10
 SHA-256 GeoJSON : 536f3792c47c9ec49d6c220e145d7e0cbcdf8bfae159690a90a0f02f5b44d570
-SHA-256 ringkasan: b10583dc2d3e3ba7cfaefb136fefac926d6ea21b097c11ff03fcbd64d202e15b
+SHA-256 ringkasan: cc728ae0cef841228de726e82e16d0eeac5baceb63c6a0c79118d04003f0b02b

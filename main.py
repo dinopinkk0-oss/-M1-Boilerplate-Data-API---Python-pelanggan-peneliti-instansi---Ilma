@@ -40,6 +40,9 @@ from dotenv import load_dotenv
 
 LOGGER = logging.getLogger("hispatial")
 
+OPENAPI_VERSION = "0.3.0"
+PER_POINT_LOCATE_ERRORS = frozenset({"outside_coverage", "not_found"})
+
 LEVEL_NAMES = {
     0: "negara",
     1: "provinsi",
@@ -186,6 +189,22 @@ def cache_key(base_url: str, path: str, params: Mapping[str, Any]) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+def normalize_base_url(base_url: str) -> str:
+    """Pastikan base URL berakhir dengan /v1 sesuai kontrak openapi.json."""
+    base_url = (base_url or "").strip().rstrip("/")
+    if not base_url:
+        raise ValueError("HISPATIAL_BASE_URL belum diatur di .env")
+    if not base_url.endswith("/v1"):
+        normalized = f"{base_url}/v1"
+        LOGGER.warning(
+            "HISPATIAL_BASE_URL belum berakhiran /v1; memakai %s sesuai kontrak "
+            "openapi.json.",
+            normalized,
+        )
+        return normalized
+    return base_url
+
+
 # ---------------------------------------------------------------------------
 # Klien API
 # ---------------------------------------------------------------------------
@@ -210,9 +229,7 @@ class HispatialClient:
         cache_dir: Path | None = None,
         session: requests.Session | None = None,
     ) -> None:
-        base_url = (base_url or "").strip().rstrip("/")
-        if not base_url:
-            raise ValueError("HISPATIAL_BASE_URL belum diatur di .env")
+        base_url = normalize_base_url(base_url)
         if not (api_key or "").strip():
             raise ValueError("HISPATIAL_API_KEY belum diatur di .env")
 
@@ -890,6 +907,8 @@ def geocode_points(
         if error is not None:
             if error.status in (401, 403, 429) or error.status is None:
                 raise error
+            if error.code not in PER_POINT_LOCATE_ERRORS:
+                raise error
             row["status"] = "gagal"
             row["boundary_status"] = (
                 "di luar cakupan" if error.code == "outside_coverage" else "tidak tersedia"
@@ -959,6 +978,48 @@ def write_csv_output(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
             writer.writerow({field: row.get(field, "") for field in CSV_FIELDS})
 
 
+REGION_CSV_FIELDS = [
+    "level",
+    "code",
+    "name",
+    "type",
+    "parent_code",
+    "parent_name",
+    "has_boundary",
+]
+
+
+def write_regions_csv(path: Path, summary: Mapping[str, Any]) -> int:
+    """Tulis tabel seluruh unit wilayah (kabupaten/kota, kecamatan, desa)."""
+    units = [summary["kabupaten"], *summary["kecamatan"], *summary["desa"]]
+    names = {
+        str(unit.get("code") or ""): str(unit.get("name") or "") for unit in units
+    }
+    ordered = sorted(units, key=lambda unit: str(unit.get("code") or ""))
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=REGION_CSV_FIELDS,
+            extrasaction="ignore",
+            lineterminator="\n",
+        )
+        writer.writeheader()
+        for unit in ordered:
+            parent_code = str(unit.get("parent_code") or "")
+            writer.writerow(
+                {
+                    "level": unit.get("level") or "",
+                    "code": unit.get("code") or "",
+                    "name": unit.get("name") or "",
+                    "type": unit.get("type") or "",
+                    "parent_code": parent_code,
+                    "parent_name": names.get(parent_code, ""),
+                    "has_boundary": str(bool(unit.get("has_boundary"))).lower(),
+                }
+            )
+    return len(ordered)
+
+
 def write_geojson_output(
     path: Path,
     rows: Sequence[Mapping[str, Any]],
@@ -1023,6 +1084,7 @@ def write_summary_output(
 ) -> None:
     payload = {
         "tugas": "Tugas 3 - Data Analyst (Python)",
+        "openapi_version": OPENAPI_VERSION,
         "release": release.get("version"),
         "released_at": release.get("released_at"),
         "citation": release.get("citation"),
@@ -1129,6 +1191,7 @@ def print_release_info(release: Mapping[str, Any], kabupaten_code: str) -> None:
     print("=" * 78)
     print(f"Rilis dikunci       : {release.get('version')} ({release.get('released_at')})")
     print(f"Kabupaten/kota      : {kabupaten_code}")
+    print(f"Kontrak API         : openapi.json v{OPENAPI_VERSION} (docs/openapi.json)")
     changelog = str(release.get("changelog") or "")
     if changelog:
         print("Changelog singkat  : " + textwrap.shorten(changelog, width=110))
@@ -1197,6 +1260,35 @@ def print_summary_table(summary: Mapping[str, Any]) -> None:
     print(
         f"Total: {overall['with_boundary']}/{overall['total']} unit punya polygon "
         f"({overall['pct']:.1f}%)."
+    )
+    print()
+
+
+def print_region_table(summary: Mapping[str, Any]) -> None:
+    units = [summary["kabupaten"], *summary["kecamatan"], *summary["desa"]]
+    names = {
+        str(unit.get("code") or ""): str(unit.get("name") or "") for unit in units
+    }
+    ordered = sorted(units, key=lambda unit: str(unit.get("code") or ""))
+    rows = [
+        [
+            unit.get("level") or "",
+            unit.get("code") or "",
+            unit.get("name") or "",
+            unit.get("type") or "",
+            names.get(str(unit.get("parent_code") or ""), "-"),
+            "ya" if unit.get("has_boundary") else "tidak",
+        ]
+        for unit in ordered
+    ]
+    print("Tabel seluruh unit wilayah (kabupaten/kota, kecamatan, desa/kelurahan)")
+    print(
+        render_table(
+            ["Lv", "Kode", "Nama", "Tipe", "Induk", "Polygon"],
+            rows,
+            max_widths=[3, 12, 30, 18, 24, 8],
+            aligns=["r", "l", "l", "l", "l", "l"],
+        )
     )
     print()
 
@@ -1661,6 +1753,7 @@ def run(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
+    base_url = normalize_base_url(base_url)
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1694,6 +1787,7 @@ def run(args: argparse.Namespace) -> int:
 
         summary = collect_kabupaten(client, args.kabupaten, release_version)
         print_summary_table(summary)
+        print_region_table(summary)
 
         rows, geocode_stats = geocode_points(client, points, release_version)
         if len(rows) != len(points):
@@ -1707,12 +1801,14 @@ def run(args: argparse.Namespace) -> int:
 
         csv_path = output_dir / "output_lokasi.csv"
         geojson_path = output_dir / "output_lokasi.geojson"
+        regions_path = output_dir / "wilayah.csv"
         summary_path = output_dir / "ringkasan_wilayah.json"
         metadata_path = output_dir / "metadata.json"
         chart_path = output_dir / "grafik_kelengkapan.html"
         map_path = output_dir / "peta_lokasi.html"
 
         write_csv_output(csv_path, rows)
+        region_rows = write_regions_csv(regions_path, summary)
         write_geojson_output(
             geojson_path,
             rows,
@@ -1734,10 +1830,12 @@ def run(args: argparse.Namespace) -> int:
         hashes = {
             "output_lokasi.csv": sha256_file(csv_path),
             "output_lokasi.geojson": sha256_file(geojson_path),
+            "wilayah.csv": sha256_file(regions_path),
             "ringkasan_wilayah.json": sha256_file(summary_path),
         }
         metadata = {
             "tugas": "Tugas 3 - Data Analyst (Python)",
+            "openapi_version": OPENAPI_VERSION,
             "release": release,
             "kabupaten": {
                 key: summary["kabupaten"].get(key)
@@ -1757,10 +1855,12 @@ def run(args: argparse.Namespace) -> int:
                 "input_rows": len(points),
                 "output_rows": len(rows),
                 "rows_equal": len(rows) == len(points),
+                "region_units": region_rows,
             },
             "outputs": {
                 "csv": str(csv_path),
                 "geojson": str(geojson_path),
+                "wilayah": str(regions_path),
                 "ringkasan": str(summary_path),
                 "grafik": str(chart_path),
                 "peta": str(map_path) if map_written else None,
@@ -1774,6 +1874,7 @@ def run(args: argparse.Namespace) -> int:
     print_data_footer(client, release, summary, rows)
     print("OUTPUT")
     print(f"  CSV        : {csv_path}")
+    print(f"  Wilayah    : {regions_path}")
     print(f"  GeoJSON    : {geojson_path}")
     print(f"  Ringkasan  : {summary_path}")
     print(f"  Metadata   : {metadata_path}")
@@ -1783,6 +1884,7 @@ def run(args: argparse.Namespace) -> int:
     print(f"Cek jumlah baris: input={len(points)} output={len(rows)} "
           f"({'SAMA' if len(rows) == len(points) else 'BEDA'})")
     print(f"SHA-256 CSV     : {metadata['hashes']['output_lokasi.csv']}")
+    print(f"SHA-256 Wilayah : {metadata['hashes']['wilayah.csv']}")
     print(f"SHA-256 GeoJSON : {metadata['hashes']['output_lokasi.geojson']}")
     print(f"SHA-256 ringkasan: {metadata['hashes']['ringkasan_wilayah.json']}")
     return 0

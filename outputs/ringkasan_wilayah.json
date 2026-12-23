@@ -1,5 +1,6 @@
 {
   "tugas": "Tugas 3 - Data Analyst (Python)",
+  "openapi_version": "0.3.0",
   "release": "2027.Q1",
   "released_at": "2026-12-22",
   "citation": "Kode dan nama wilayah administrasi sesuai Kepmendagri No 300.2.2-2138 Tahun 2025, dihimpun oleh Cahya DSN (https://github.com/cahyadsn/wilayah, lisensi MIT). Polygon provinsi, kabupaten/kota, kecamatan, dan desa/kelurahan dari https://github.com/cahyadsn/wilayah_boundaries (Cahya DSN, lisensi MIT, versi sederhana/simplified). Semua polygon bersifat indikatif.",

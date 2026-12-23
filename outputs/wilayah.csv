@@ -1,0 +1,61 @@
+level,code,name,type,parent_code,parent_name,has_boundary
+2,34.71,Kota Yogyakarta,kota,34,,true
+3,34.71.01,Tegalrejo,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.01.1001,Kricak,kelurahan,34.71.01,Tegalrejo,true
+4,34.71.01.1002,Karangwaru,kelurahan,34.71.01,Tegalrejo,true
+4,34.71.01.1003,Tegalrejo,kelurahan,34.71.01,Tegalrejo,true
+4,34.71.01.1004,Bener,kelurahan,34.71.01,Tegalrejo,true
+3,34.71.02,Jetis,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.02.1001,Bumijo,kelurahan,34.71.02,Jetis,true
+4,34.71.02.1002,Cokrodiningratan,kelurahan,34.71.02,Jetis,true
+4,34.71.02.1003,Gowongan,kelurahan,34.71.02,Jetis,true
+3,34.71.03,Gondokusuman,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.03.1001,Demangan,kelurahan,34.71.03,Gondokusuman,true
+4,34.71.03.1002,Kotabaru,kelurahan,34.71.03,Gondokusuman,true
+4,34.71.03.1003,Klitren,kelurahan,34.71.03,Gondokusuman,true
+4,34.71.03.1004,Baciro,kelurahan,34.71.03,Gondokusuman,true
+4,34.71.03.1005,Terban,kelurahan,34.71.03,Gondokusuman,true
+3,34.71.04,Danurejan,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.04.1001,Suryatmajan,kelurahan,34.71.04,Danurejan,true
+4,34.71.04.1002,Tegalpanggung,kelurahan,34.71.04,Danurejan,true
+4,34.71.04.1003,Bausasran,kelurahan,34.71.04,Danurejan,true
+3,34.71.05,Gedongtengen,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.05.1001,Sosromenduran,kelurahan,34.71.05,Gedongtengen,true
+4,34.71.05.1002,Pringgokusuman,kelurahan,34.71.05,Gedongtengen,true
+3,34.71.06,Ngampilan,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.06.1001,Ngampilan,kelurahan,34.71.06,Ngampilan,true
+4,34.71.06.1002,Notoprajan,kelurahan,34.71.06,Ngampilan,true
+3,34.71.07,Wirobrajan,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.07.1001,Pakuncen,kelurahan,34.71.07,Wirobrajan,true
+4,34.71.07.1002,Wirobrajan,kelurahan,34.71.07,Wirobrajan,true
+4,34.71.07.1003,Patangpuluhan,kelurahan,34.71.07,Wirobrajan,true
+3,34.71.08,Mantrijeron,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.08.1001,Gedongkiwo,kelurahan,34.71.08,Mantrijeron,true
+4,34.71.08.1002,Suryodiningratan,kelurahan,34.71.08,Mantrijeron,true
+4,34.71.08.1003,Mantrijeron,kelurahan,34.71.08,Mantrijeron,true
+3,34.71.09,Kraton,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.09.1001,Patehan,kelurahan,34.71.09,Kraton,true
+4,34.71.09.1002,Panembahan,kelurahan,34.71.09,Kraton,true
+4,34.71.09.1003,Kadipaten,kelurahan,34.71.09,Kraton,true
+3,34.71.10,Gondomanan,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.10.1001,Ngupasan,kelurahan,34.71.10,Gondomanan,true
+4,34.71.10.1002,Prawirodirjan,kelurahan,34.71.10,Gondomanan,true
+3,34.71.11,Pakualaman,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.11.1001,Purwokinanti,kelurahan,34.71.11,Pakualaman,true
+4,34.71.11.1002,Gunungketur,kelurahan,34.71.11,Pakualaman,true
+3,34.71.12,Mergangsan,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.12.1001,Keparakan,kelurahan,34.71.12,Mergangsan,true
+4,34.71.12.1002,Wirogunan,kelurahan,34.71.12,Mergangsan,true
+4,34.71.12.1003,Brontokusuman,kelurahan,34.71.12,Mergangsan,true
+3,34.71.13,Umbulharjo,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.13.1001,Semaki,kelurahan,34.71.13,Umbulharjo,true
+4,34.71.13.1002,Muja Muju,kelurahan,34.71.13,Umbulharjo,true
+4,34.71.13.1003,Tahunan,kelurahan,34.71.13,Umbulharjo,true
+4,34.71.13.1004,Warungboto,kelurahan,34.71.13,Umbulharjo,true
+4,34.71.13.1005,Pandeyan,kelurahan,34.71.13,Umbulharjo,true
+4,34.71.13.1006,Sorosutan,kelurahan,34.71.13,Umbulharjo,true
+4,34.71.13.1007,Giwangan,kelurahan,34.71.13,Umbulharjo,true
+3,34.71.14,Kotagede,kecamatan,34.71,Kota Yogyakarta,true
+4,34.71.14.1001,Rejowinangun,kelurahan,34.71.14,Kotagede,true
+4,34.71.14.1002,Prenggan,kelurahan,34.71.14,Kotagede,true
+4,34.71.14.1003,Purbayan,kelurahan,34.71.14,Kotagede,true
