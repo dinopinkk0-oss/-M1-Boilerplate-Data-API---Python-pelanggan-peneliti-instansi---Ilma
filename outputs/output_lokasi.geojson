@@ -1,0 +1,2479 @@
+{
+  "type": "FeatureCollection",
+  "name": "Tugas 3 - Reverse geocoding HI Spatial",
+  "release": "2027.Q1",
+  "released_at": "2026-12-22",
+  "citation": "Kode dan nama wilayah administrasi sesuai Kepmendagri No 300.2.2-2138 Tahun 2025, dihimpun oleh Cahya DSN (https://github.com/cahyadsn/wilayah, lisensi MIT). Polygon provinsi, kabupaten/kota, kecamatan, dan desa/kelurahan dari https://github.com/cahyadsn/wilayah_boundaries (Cahya DSN, lisensi MIT, versi sederhana/simplified). Semua polygon bersifat indikatif.",
+  "attribution": [
+    "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+    "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+  ],
+  "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+  "boundary_status_kabupaten": "indicative",
+  "boundary_status_titik": [
+    "di luar cakupan",
+    "indicative"
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3739,
+          -7.81892
+        ]
+      },
+      "properties": {
+        "id": "1",
+        "lat": -7.81892,
+        "lon": 110.3739,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3753,
+          -7.81895
+        ]
+      },
+      "properties": {
+        "id": "2",
+        "lat": -7.81895,
+        "lon": 110.3753,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3737,
+          -7.81756
+        ]
+      },
+      "properties": {
+        "id": "3",
+        "lat": -7.81756,
+        "lon": 110.3737,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3758,
+          -7.8168
+        ]
+      },
+      "properties": {
+        "id": "4",
+        "lat": -7.8168,
+        "lon": 110.3758,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3776,
+          -7.81972
+        ]
+      },
+      "properties": {
+        "id": "5",
+        "lat": -7.81972,
+        "lon": 110.3776,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.13",
+        "level3_name": "Umbulharjo",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.13.1006",
+        "level4_name": "Sorosutan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3747,
+          -7.82052
+        ]
+      },
+      "properties": {
+        "id": "6",
+        "lat": -7.82052,
+        "lon": 110.3747,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3738,
+          -7.81942
+        ]
+      },
+      "properties": {
+        "id": "7",
+        "lat": -7.81942,
+        "lon": 110.3738,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3726,
+          -7.8161
+        ]
+      },
+      "properties": {
+        "id": "8",
+        "lat": -7.8161,
+        "lon": 110.3726,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.357,
+          -7.86115
+        ]
+      },
+      "properties": {
+        "id": "9",
+        "lat": -7.86115,
+        "lon": 110.357,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2004",
+        "level4_name": "Panggungharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3563,
+          -7.86018
+        ]
+      },
+      "properties": {
+        "id": "10",
+        "lat": -7.86018,
+        "lon": 110.3563,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2004",
+        "level4_name": "Panggungharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3585,
+          -7.86211
+        ]
+      },
+      "properties": {
+        "id": "11",
+        "lat": -7.86211,
+        "lon": 110.3585,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2004",
+        "level4_name": "Panggungharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3559,
+          -7.86182
+        ]
+      },
+      "properties": {
+        "id": "12",
+        "lat": -7.86182,
+        "lon": 110.3559,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2004",
+        "level4_name": "Panggungharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3559,
+          -7.86263
+        ]
+      },
+      "properties": {
+        "id": "13",
+        "lat": -7.86263,
+        "lon": 110.3559,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2002",
+        "level4_name": "Timbulharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.359,
+          -7.86173
+        ]
+      },
+      "properties": {
+        "id": "14",
+        "lat": -7.86173,
+        "lon": 110.359,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2004",
+        "level4_name": "Panggungharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3555,
+          -7.85931
+        ]
+      },
+      "properties": {
+        "id": "15",
+        "lat": -7.85931,
+        "lon": 110.3555,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2004",
+        "level4_name": "Panggungharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3537,
+          -7.86253
+        ]
+      },
+      "properties": {
+        "id": "16",
+        "lat": -7.86253,
+        "lon": 110.3537,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.15",
+        "level3_name": "Sewon",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.15.2002",
+        "level4_name": "Timbulharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4522,
+          -7.93782
+        ]
+      },
+      "properties": {
+        "id": "17",
+        "lat": -7.93782,
+        "lon": 110.4522,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.11",
+        "level3_name": "Dlingo",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.11.2002",
+        "level4_name": "Muntuk",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4556,
+          -7.91276
+        ]
+      },
+      "properties": {
+        "id": "18",
+        "lat": -7.91276,
+        "lon": 110.4556,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.11",
+        "level3_name": "Dlingo",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.11.2002",
+        "level4_name": "Muntuk",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4533,
+          -7.96173
+        ]
+      },
+      "properties": {
+        "id": "19",
+        "lat": -7.96173,
+        "lon": 110.4533,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.11",
+        "level3_name": "Dlingo",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.11.2003",
+        "level4_name": "Dlingo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4057,
+          -7.92775
+        ]
+      },
+      "properties": {
+        "id": "20",
+        "lat": -7.92775,
+        "lon": 110.4057,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.10",
+        "level3_name": "Imogiri",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.10.2006",
+        "level4_name": "Girirejo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.2531,
+          -8.08586
+        ]
+      },
+      "properties": {
+        "id": "21",
+        "lat": -8.08586,
+        "lon": 110.2531,
+        "matched_level": "",
+        "boundary_status": "di luar cakupan",
+        "release": "2027.Q1",
+        "status": "gagal",
+        "error_code": "outside_coverage",
+        "error_message": "Point is outside the area covered by this release.",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "",
+        "level0_name": "",
+        "level0_type": "",
+        "level1_code": "",
+        "level1_name": "",
+        "level1_type": "",
+        "level2_code": "",
+        "level2_name": "",
+        "level2_type": "",
+        "level3_code": "",
+        "level3_name": "",
+        "level3_type": "",
+        "level4_code": "",
+        "level4_name": "",
+        "level4_type": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.373,
+          -8.18052
+        ]
+      },
+      "properties": {
+        "id": "22",
+        "lat": -8.18052,
+        "lon": 110.373,
+        "matched_level": "",
+        "boundary_status": "di luar cakupan",
+        "release": "2027.Q1",
+        "status": "gagal",
+        "error_code": "outside_coverage",
+        "error_message": "Point is outside the area covered by this release.",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "",
+        "level0_name": "",
+        "level0_type": "",
+        "level1_code": "",
+        "level1_name": "",
+        "level1_type": "",
+        "level2_code": "",
+        "level2_name": "",
+        "level2_type": "",
+        "level3_code": "",
+        "level3_name": "",
+        "level3_type": "",
+        "level4_code": "",
+        "level4_name": "",
+        "level4_type": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.2487,
+          -7.77852
+        ]
+      },
+      "properties": {
+        "id": "23",
+        "lat": -7.77852,
+        "lon": 110.2487,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.03",
+        "level3_name": "Moyudan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.03.2003",
+        "level4_name": "Sumberagung",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.2546,
+          -7.89141
+        ]
+      },
+      "properties": {
+        "id": "24",
+        "lat": -7.89141,
+        "lon": 110.2546,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.01",
+        "level2_name": "Kabupaten Kulon Progo",
+        "level2_type": "kabupaten",
+        "level3_code": "34.01.05",
+        "level3_name": "Lendah",
+        "level3_type": "kecamatan",
+        "level4_code": "34.01.05.2006",
+        "level4_name": "Ngentakrejo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4201,
+          -7.63036
+        ]
+      },
+      "properties": {
+        "id": "25",
+        "lat": -7.63036,
+        "lon": 110.4201,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.16",
+        "level3_name": "Pakem",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.16.2005",
+        "level4_name": "Hargobinangun",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3739,
+          -7.81892
+        ]
+      },
+      "properties": {
+        "id": "26",
+        "lat": -7.81892,
+        "lon": 110.3739,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1003",
+        "level4_name": "Brontokusuman",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.341626,
+          -7.781634
+        ]
+      },
+      "properties": {
+        "id": "27",
+        "lat": -7.781634,
+        "lon": 110.341626,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.01",
+        "level3_name": "Gamping",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.01.2003",
+        "level4_name": "Banyuraden",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.354509,
+          -7.803498
+        ]
+      },
+      "properties": {
+        "id": "28",
+        "lat": -7.803498,
+        "lon": 110.354509,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.06",
+        "level3_name": "Ngampilan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.06.1002",
+        "level4_name": "Notoprajan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.383985,
+          -7.775812
+        ]
+      },
+      "properties": {
+        "id": "29",
+        "lat": -7.775812,
+        "lon": 110.383985,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.345651,
+          -7.766469
+        ]
+      },
+      "properties": {
+        "id": "30",
+        "lat": -7.766469,
+        "lon": 110.345651,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.01",
+        "level3_name": "Gamping",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.01.2005",
+        "level4_name": "Trihanggo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.341937,
+          -7.794685
+        ]
+      },
+      "properties": {
+        "id": "31",
+        "lat": -7.794685,
+        "lon": 110.341937,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.16",
+        "level3_name": "Kasihan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.16.2004",
+        "level4_name": "Ngestiharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.372848,
+          -7.806882
+        ]
+      },
+      "properties": {
+        "id": "32",
+        "lat": -7.806882,
+        "lon": 110.372848,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.10",
+        "level3_name": "Gondomanan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.10.1002",
+        "level4_name": "Prawirodirjan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.352924,
+          -7.818408
+        ]
+      },
+      "properties": {
+        "id": "33",
+        "lat": -7.818408,
+        "lon": 110.352924,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.08",
+        "level3_name": "Mantrijeron",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.08.1001",
+        "level4_name": "Gedongkiwo",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.375421,
+          -7.781007
+        ]
+      },
+      "properties": {
+        "id": "34",
+        "lat": -7.781007,
+        "lon": 110.375421,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.03",
+        "level3_name": "Gondokusuman",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.03.1005",
+        "level4_name": "Terban",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.378302,
+          -7.806774
+        ]
+      },
+      "properties": {
+        "id": "35",
+        "lat": -7.806774,
+        "lon": 110.378302,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.12",
+        "level3_name": "Mergangsan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.12.1002",
+        "level4_name": "Wirogunan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.340422,
+          -7.771434
+        ]
+      },
+      "properties": {
+        "id": "36",
+        "lat": -7.771434,
+        "lon": 110.340422,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.01",
+        "level3_name": "Gamping",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.01.2004",
+        "level4_name": "Nogotirto",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.385379,
+          -7.771651
+        ]
+      },
+      "properties": {
+        "id": "37",
+        "lat": -7.771651,
+        "lon": 110.385379,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.350106,
+          -7.799585
+        ]
+      },
+      "properties": {
+        "id": "38",
+        "lat": -7.799585,
+        "lon": 110.350106,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.07",
+        "level3_name": "Wirobrajan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.07.1001",
+        "level4_name": "Pakuncen",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.361879,
+          -7.762567
+        ]
+      },
+      "properties": {
+        "id": "39",
+        "lat": -7.762567,
+        "lon": 110.361879,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.06",
+        "level3_name": "Mlati",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.06.2001",
+        "level4_name": "Sinduadi",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.346287,
+          -7.814435
+        ]
+      },
+      "properties": {
+        "id": "40",
+        "lat": -7.814435,
+        "lon": 110.346287,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.16",
+        "level3_name": "Kasihan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.16.2004",
+        "level4_name": "Ngestiharjo",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.379242,
+          -7.76915
+        ]
+      },
+      "properties": {
+        "id": "41",
+        "lat": -7.76915,
+        "lon": 110.379242,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.387433,
+          -7.771572
+        ]
+      },
+      "properties": {
+        "id": "42",
+        "lat": -7.771572,
+        "lon": 110.387433,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.403253,
+          -7.787826
+        ]
+      },
+      "properties": {
+        "id": "43",
+        "lat": -7.787826,
+        "lon": 110.403253,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.02",
+        "level2_name": "Kabupaten Bantul",
+        "level2_type": "kabupaten",
+        "level3_code": "34.02.12",
+        "level3_name": "Banguntapan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.02.12.2002",
+        "level4_name": "Banguntapan",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.375883,
+          -7.797288
+        ]
+      },
+      "properties": {
+        "id": "44",
+        "lat": -7.797288,
+        "lon": 110.375883,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.11",
+        "level3_name": "Pakualaman",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.11.1001",
+        "level4_name": "Purwokinanti",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.380204,
+          -7.770236
+        ]
+      },
+      "properties": {
+        "id": "45",
+        "lat": -7.770236,
+        "lon": 110.380204,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.377528,
+          -7.768298
+        ]
+      },
+      "properties": {
+        "id": "46",
+        "lat": -7.768298,
+        "lon": 110.377528,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.342979,
+          -7.777726
+        ]
+      },
+      "properties": {
+        "id": "47",
+        "lat": -7.777726,
+        "lon": 110.342979,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.01",
+        "level3_name": "Gamping",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.01.2004",
+        "level4_name": "Nogotirto",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.35881,
+          -7.806326
+        ]
+      },
+      "properties": {
+        "id": "48",
+        "lat": -7.806326,
+        "lon": 110.35881,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.09",
+        "level3_name": "Kraton",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.09.1003",
+        "level4_name": "Kadipaten",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.355131,
+          -7.815212
+        ]
+      },
+      "properties": {
+        "id": "49",
+        "lat": -7.815212,
+        "lon": 110.355131,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.08",
+        "level3_name": "Mantrijeron",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.08.1001",
+        "level4_name": "Gedongkiwo",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.358068,
+          -7.81394
+        ]
+      },
+      "properties": {
+        "id": "50",
+        "lat": -7.81394,
+        "lon": 110.358068,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.08",
+        "level3_name": "Mantrijeron",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.08.1002",
+        "level4_name": "Suryodiningratan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.363714,
+          -7.781859
+        ]
+      },
+      "properties": {
+        "id": "51",
+        "lat": -7.781859,
+        "lon": 110.363714,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.02",
+        "level3_name": "Jetis",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.02.1002",
+        "level4_name": "Cokrodiningratan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.353618,
+          -7.797789
+        ]
+      },
+      "properties": {
+        "id": "52",
+        "lat": -7.797789,
+        "lon": 110.353618,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.07",
+        "level3_name": "Wirobrajan",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.07.1001",
+        "level4_name": "Pakuncen",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.400883,
+          -7.803981
+        ]
+      },
+      "properties": {
+        "id": "53",
+        "lat": -7.803981,
+        "lon": 110.400883,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.14",
+        "level3_name": "Kotagede",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.14.1001",
+        "level4_name": "Rejowinangun",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.379594,
+          -7.781118
+        ]
+      },
+      "properties": {
+        "id": "54",
+        "lat": -7.781118,
+        "lon": 110.379594,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.03",
+        "level3_name": "Gondokusuman",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.03.1005",
+        "level4_name": "Terban",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.387393,
+          -7.809732
+        ]
+      },
+      "properties": {
+        "id": "55",
+        "lat": -7.809732,
+        "lon": 110.387393,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.13",
+        "level3_name": "Umbulharjo",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.13.1004",
+        "level4_name": "Warungboto",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.364665,
+          -7.810196
+        ]
+      },
+      "properties": {
+        "id": "56",
+        "lat": -7.810196,
+        "lon": 110.364665,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.09",
+        "level3_name": "Kraton",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.09.1002",
+        "level4_name": "Panembahan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3816,
+          -7.760629
+        ]
+      },
+      "properties": {
+        "id": "57",
+        "lat": -7.760629,
+        "lon": 110.3816,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.04",
+        "level2_name": "Kabupaten Sleman",
+        "level2_type": "kabupaten",
+        "level3_code": "34.04.07",
+        "level3_name": "Depok",
+        "level3_type": "kecamatan",
+        "level4_code": "34.04.07.2001",
+        "level4_name": "Caturtunggal",
+        "level4_type": "desa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.3845,
+          -7.786583
+        ]
+      },
+      "properties": {
+        "id": "58",
+        "lat": -7.786583,
+        "lon": 110.3845,
+        "matched_level": 4,
+        "boundary_status": "indicative",
+        "release": "2027.Q1",
+        "status": "ok",
+        "error_code": "",
+        "error_message": "",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "ID",
+        "level0_name": "Indonesia",
+        "level0_type": "negara",
+        "level1_code": "34",
+        "level1_name": "Daerah Istimewa Yogyakarta",
+        "level1_type": "provinsi",
+        "level2_code": "34.71",
+        "level2_name": "Kota Yogyakarta",
+        "level2_type": "kota",
+        "level3_code": "34.71.03",
+        "level3_name": "Gondokusuman",
+        "level3_type": "kecamatan",
+        "level4_code": "34.71.03.1001",
+        "level4_name": "Demangan",
+        "level4_type": "kelurahan"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.0,
+          0.0
+        ]
+      },
+      "properties": {
+        "id": "59",
+        "lat": 0.0,
+        "lon": 0.0,
+        "matched_level": "",
+        "boundary_status": "di luar cakupan",
+        "release": "2027.Q1",
+        "status": "gagal",
+        "error_code": "outside_coverage",
+        "error_message": "Point is outside the area covered by this release.",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "",
+        "level0_name": "",
+        "level0_type": "",
+        "level1_code": "",
+        "level1_name": "",
+        "level1_type": "",
+        "level2_code": "",
+        "level2_name": "",
+        "level2_type": "",
+        "level3_code": "",
+        "level3_name": "",
+        "level3_type": "",
+        "level4_code": "",
+        "level4_name": "",
+        "level4_type": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.0,
+          -8.5
+        ]
+      },
+      "properties": {
+        "id": "60",
+        "lat": -8.5,
+        "lon": 110.0,
+        "matched_level": "",
+        "boundary_status": "di luar cakupan",
+        "release": "2027.Q1",
+        "status": "gagal",
+        "error_code": "outside_coverage",
+        "error_message": "Point is outside the area covered by this release.",
+        "attribution": [
+          "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+          "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+        ],
+        "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+        "level0_code": "",
+        "level0_name": "",
+        "level0_type": "",
+        "level1_code": "",
+        "level1_name": "",
+        "level1_type": "",
+        "level2_code": "",
+        "level2_name": "",
+        "level2_type": "",
+        "level3_code": "",
+        "level3_name": "",
+        "level3_type": "",
+        "level4_code": "",
+        "level4_name": "",
+        "level4_type": ""
+      }
+    }
+  ]
+}

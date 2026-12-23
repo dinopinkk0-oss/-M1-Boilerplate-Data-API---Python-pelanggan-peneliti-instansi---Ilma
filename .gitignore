@@ -1,5 +1,18 @@
+# Rahasia & environment
 .env
+.env.*
+!.env.example
+
+# Python
 .venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.pyc
+
+# Cache respons API (dibuat ulang otomatis)
+.cache_hispatial/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

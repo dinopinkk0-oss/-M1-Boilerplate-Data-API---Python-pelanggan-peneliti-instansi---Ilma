@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3f2d443faec579f52fe402d4cc54c1d7 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; top: 12px; left: 55px; z-index: 9999;
+                background: rgba(255,255,255,.95); border: 1px solid #b9c6be;
+                border-radius: 8px; padding: 10px 12px; font-size: 12px;
+                font-family: system-ui, sans-serif; color: #1b2a22; max-width: 330px;">
+      <b>Titik lokasi - rilis 2027.Q1</b><br>
+      <span style="color:#1a7f37;">&#9679;</span> berhasil di-locate &nbsp;
+      <span style="color:#c62828;">&#9679;</span> gagal / di luar cakupan<br>
+      <span style="color:#0b5cad;">&#9679;</span> pusat kabupaten/kota<br>
+      <span style="color:#555;">Status batas kabupaten: indicative</span>
+    </div>
+    
+    
+    <div style="position: fixed; bottom: 24px; left: 12px; z-index: 9999;
+                background: rgba(255,255,255,.94); border: 1px solid #b9c6be;
+                border-radius: 8px; padding: 8px 10px; font-size: 10.5px;
+                line-height: 1.45; font-family: system-ui, sans-serif;
+                color: #33473d; max-width: 560px;">
+      <b>Attribution:</b> Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025<br>Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified<br>
+      <b>Disclaimer:</b> Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).
+    </div>
+    
+    
+            <div class="folium-map" id="map_3f2d443faec579f52fe402d4cc54c1d7" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3f2d443faec579f52fe402d4cc54c1d7 = L.map(
+                "map_3f2d443faec579f52fe402d4cc54c1d7",
+                {
+                    center: [-7.7981334517473835, 110.37242621331956],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_3f2d443faec579f52fe402d4cc54c1d7);
+
+            
+
+        
+    
+            var tile_layer_36593576bad7f668125f5f26d0fbf3ef = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_36593576bad7f668125f5f26d0fbf3ef.addTo(map_3f2d443faec579f52fe402d4cc54c1d7);
+        
+    
+            var feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_5fbd94bf47e6e961cd79994b5df3435f = L.circleMarker(
+                [-7.81892, 110.3739],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_135119d80511c79f6df963fb997cf64e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4e66d0bff93e87121c2a23d3a1871a8f = $(`<div id="html_4e66d0bff93e87121c2a23d3a1871a8f" style="width: 100.0%; height: 100.0%;"><b>ID 1</b><br>-7.818920, 110.373900<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_135119d80511c79f6df963fb997cf64e.setContent(html_4e66d0bff93e87121c2a23d3a1871a8f);
+            
+        
+
+        circle_marker_5fbd94bf47e6e961cd79994b5df3435f.bindPopup(popup_135119d80511c79f6df963fb997cf64e)
+        ;
+
+        
+    
+    
+            circle_marker_5fbd94bf47e6e961cd79994b5df3435f.bindTooltip(
+                `<div>
+                     1 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3686b201c452587614349444c86774d1 = L.circleMarker(
+                [-7.81895, 110.3753],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_aa980a3f4a0ba0c81c699bbaf2f22bf9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fb2c2b680504a60370248d4c51d7a97c = $(`<div id="html_fb2c2b680504a60370248d4c51d7a97c" style="width: 100.0%; height: 100.0%;"><b>ID 2</b><br>-7.818950, 110.375300<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_aa980a3f4a0ba0c81c699bbaf2f22bf9.setContent(html_fb2c2b680504a60370248d4c51d7a97c);
+            
+        
+
+        circle_marker_3686b201c452587614349444c86774d1.bindPopup(popup_aa980a3f4a0ba0c81c699bbaf2f22bf9)
+        ;
+
+        
+    
+    
+            circle_marker_3686b201c452587614349444c86774d1.bindTooltip(
+                `<div>
+                     2 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c3ab1e3f624c35568512234b9b2a8ac = L.circleMarker(
+                [-7.81756, 110.3737],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_94a0cc59f8941465afcf20ecb4cc5978 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6020dc5438f274414b2f36c570d448e1 = $(`<div id="html_6020dc5438f274414b2f36c570d448e1" style="width: 100.0%; height: 100.0%;"><b>ID 3</b><br>-7.817560, 110.373700<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_94a0cc59f8941465afcf20ecb4cc5978.setContent(html_6020dc5438f274414b2f36c570d448e1);
+            
+        
+
+        circle_marker_6c3ab1e3f624c35568512234b9b2a8ac.bindPopup(popup_94a0cc59f8941465afcf20ecb4cc5978)
+        ;
+
+        
+    
+    
+            circle_marker_6c3ab1e3f624c35568512234b9b2a8ac.bindTooltip(
+                `<div>
+                     3 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_088a900b81a22ffd7d8a36e9f13ecedc = L.circleMarker(
+                [-7.8168, 110.3758],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_2601b765106cc79471a7ab91fad8acb3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d4505083bec338945131f14a90325cf4 = $(`<div id="html_d4505083bec338945131f14a90325cf4" style="width: 100.0%; height: 100.0%;"><b>ID 4</b><br>-7.816800, 110.375800<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_2601b765106cc79471a7ab91fad8acb3.setContent(html_d4505083bec338945131f14a90325cf4);
+            
+        
+
+        circle_marker_088a900b81a22ffd7d8a36e9f13ecedc.bindPopup(popup_2601b765106cc79471a7ab91fad8acb3)
+        ;
+
+        
+    
+    
+            circle_marker_088a900b81a22ffd7d8a36e9f13ecedc.bindTooltip(
+                `<div>
+                     4 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdebb0a10e2315e63ac727daa69c5aa9 = L.circleMarker(
+                [-7.81972, 110.3776],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_f4923f04ef9661bba9c34457ba364f0f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_97dc77c9ca45863fcaf631299aa6a2ef = $(`<div id="html_97dc77c9ca45863fcaf631299aa6a2ef" style="width: 100.0%; height: 100.0%;"><b>ID 5</b><br>-7.819720, 110.377600<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Umbulharjo<br>L4 desa/kelurahan: Sorosutan<br>Status batas: indicative</div>`)[0];
+                popup_f4923f04ef9661bba9c34457ba364f0f.setContent(html_97dc77c9ca45863fcaf631299aa6a2ef);
+            
+        
+
+        circle_marker_cdebb0a10e2315e63ac727daa69c5aa9.bindPopup(popup_f4923f04ef9661bba9c34457ba364f0f)
+        ;
+
+        
+    
+    
+            circle_marker_cdebb0a10e2315e63ac727daa69c5aa9.bindTooltip(
+                `<div>
+                     5 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9f401ba6a61789a8619a459399f2b802 = L.circleMarker(
+                [-7.82052, 110.3747],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_d523a8eb0092453a4652858195a046e1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fbd5b85b1b00cc18f382cdfbbaa6f330 = $(`<div id="html_fbd5b85b1b00cc18f382cdfbbaa6f330" style="width: 100.0%; height: 100.0%;"><b>ID 6</b><br>-7.820520, 110.374700<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_d523a8eb0092453a4652858195a046e1.setContent(html_fbd5b85b1b00cc18f382cdfbbaa6f330);
+            
+        
+
+        circle_marker_9f401ba6a61789a8619a459399f2b802.bindPopup(popup_d523a8eb0092453a4652858195a046e1)
+        ;
+
+        
+    
+    
+            circle_marker_9f401ba6a61789a8619a459399f2b802.bindTooltip(
+                `<div>
+                     6 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c8859e7a40c3578fd6b9df143fd2f02 = L.circleMarker(
+                [-7.81942, 110.3738],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_92d25e7f867fcfcb69f9dafea5149da6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2b084dcc45420ebb0f8a39262623216d = $(`<div id="html_2b084dcc45420ebb0f8a39262623216d" style="width: 100.0%; height: 100.0%;"><b>ID 7</b><br>-7.819420, 110.373800<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_92d25e7f867fcfcb69f9dafea5149da6.setContent(html_2b084dcc45420ebb0f8a39262623216d);
+            
+        
+
+        circle_marker_6c8859e7a40c3578fd6b9df143fd2f02.bindPopup(popup_92d25e7f867fcfcb69f9dafea5149da6)
+        ;
+
+        
+    
+    
+            circle_marker_6c8859e7a40c3578fd6b9df143fd2f02.bindTooltip(
+                `<div>
+                     7 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ff776a9aaa00247a3bb363ef153e254 = L.circleMarker(
+                [-7.8161, 110.3726],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_64eb9832de385750d5482c34b34c6865 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_31f19f7cbff50a5ac8083e84d55a64ee = $(`<div id="html_31f19f7cbff50a5ac8083e84d55a64ee" style="width: 100.0%; height: 100.0%;"><b>ID 8</b><br>-7.816100, 110.372600<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_64eb9832de385750d5482c34b34c6865.setContent(html_31f19f7cbff50a5ac8083e84d55a64ee);
+            
+        
+
+        circle_marker_5ff776a9aaa00247a3bb363ef153e254.bindPopup(popup_64eb9832de385750d5482c34b34c6865)
+        ;
+
+        
+    
+    
+            circle_marker_5ff776a9aaa00247a3bb363ef153e254.bindTooltip(
+                `<div>
+                     8 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0ce96fd70beb8ffd949805942349973 = L.circleMarker(
+                [-7.86115, 110.357],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_e44d2eb987f8fd063f09e558565b0769 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b773915bab93bba39a6a80195063dc48 = $(`<div id="html_b773915bab93bba39a6a80195063dc48" style="width: 100.0%; height: 100.0%;"><b>ID 9</b><br>-7.861150, 110.357000<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Panggungharjo<br>Status batas: indicative</div>`)[0];
+                popup_e44d2eb987f8fd063f09e558565b0769.setContent(html_b773915bab93bba39a6a80195063dc48);
+            
+        
+
+        circle_marker_c0ce96fd70beb8ffd949805942349973.bindPopup(popup_e44d2eb987f8fd063f09e558565b0769)
+        ;
+
+        
+    
+    
+            circle_marker_c0ce96fd70beb8ffd949805942349973.bindTooltip(
+                `<div>
+                     9 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b3f48bb9b3201a54c456471e44de8d55 = L.circleMarker(
+                [-7.86018, 110.3563],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_c5832f4b7eaf729553b5567cc591f607 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fe0600624b56ef9613d56f2ab06992f2 = $(`<div id="html_fe0600624b56ef9613d56f2ab06992f2" style="width: 100.0%; height: 100.0%;"><b>ID 10</b><br>-7.860180, 110.356300<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Panggungharjo<br>Status batas: indicative</div>`)[0];
+                popup_c5832f4b7eaf729553b5567cc591f607.setContent(html_fe0600624b56ef9613d56f2ab06992f2);
+            
+        
+
+        circle_marker_b3f48bb9b3201a54c456471e44de8d55.bindPopup(popup_c5832f4b7eaf729553b5567cc591f607)
+        ;
+
+        
+    
+    
+            circle_marker_b3f48bb9b3201a54c456471e44de8d55.bindTooltip(
+                `<div>
+                     10 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f00461d93d3a4fd89e736891bd18f1bc = L.circleMarker(
+                [-7.86211, 110.3585],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_5a810a45954354f5ce675184be4847c5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_eb14c039c64c996428a96cc200682a0f = $(`<div id="html_eb14c039c64c996428a96cc200682a0f" style="width: 100.0%; height: 100.0%;"><b>ID 11</b><br>-7.862110, 110.358500<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Panggungharjo<br>Status batas: indicative</div>`)[0];
+                popup_5a810a45954354f5ce675184be4847c5.setContent(html_eb14c039c64c996428a96cc200682a0f);
+            
+        
+
+        circle_marker_f00461d93d3a4fd89e736891bd18f1bc.bindPopup(popup_5a810a45954354f5ce675184be4847c5)
+        ;
+
+        
+    
+    
+            circle_marker_f00461d93d3a4fd89e736891bd18f1bc.bindTooltip(
+                `<div>
+                     11 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_62ccfc47e047b7aba51280b19ddc796b = L.circleMarker(
+                [-7.86182, 110.3559],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_2dfbc6ebc9bc3cc77aa646a011272226 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a9b65f4f6a23a1dffacb30881322f14c = $(`<div id="html_a9b65f4f6a23a1dffacb30881322f14c" style="width: 100.0%; height: 100.0%;"><b>ID 12</b><br>-7.861820, 110.355900<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Panggungharjo<br>Status batas: indicative</div>`)[0];
+                popup_2dfbc6ebc9bc3cc77aa646a011272226.setContent(html_a9b65f4f6a23a1dffacb30881322f14c);
+            
+        
+
+        circle_marker_62ccfc47e047b7aba51280b19ddc796b.bindPopup(popup_2dfbc6ebc9bc3cc77aa646a011272226)
+        ;
+
+        
+    
+    
+            circle_marker_62ccfc47e047b7aba51280b19ddc796b.bindTooltip(
+                `<div>
+                     12 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab6f69196060619b23619489a55a28da = L.circleMarker(
+                [-7.86263, 110.3559],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_a2813db98b30eb16d533ed6c1ba449ca = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0aeeb3dff272ddae5315e1731ee17689 = $(`<div id="html_0aeeb3dff272ddae5315e1731ee17689" style="width: 100.0%; height: 100.0%;"><b>ID 13</b><br>-7.862630, 110.355900<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Timbulharjo<br>Status batas: indicative</div>`)[0];
+                popup_a2813db98b30eb16d533ed6c1ba449ca.setContent(html_0aeeb3dff272ddae5315e1731ee17689);
+            
+        
+
+        circle_marker_ab6f69196060619b23619489a55a28da.bindPopup(popup_a2813db98b30eb16d533ed6c1ba449ca)
+        ;
+
+        
+    
+    
+            circle_marker_ab6f69196060619b23619489a55a28da.bindTooltip(
+                `<div>
+                     13 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7c438fd76e19f5e13c2c737e625b343 = L.circleMarker(
+                [-7.86173, 110.359],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_c0bdc093b1bfe0933947718b82f01558 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_70e1a1135b6e7d4364458b454872a162 = $(`<div id="html_70e1a1135b6e7d4364458b454872a162" style="width: 100.0%; height: 100.0%;"><b>ID 14</b><br>-7.861730, 110.359000<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Panggungharjo<br>Status batas: indicative</div>`)[0];
+                popup_c0bdc093b1bfe0933947718b82f01558.setContent(html_70e1a1135b6e7d4364458b454872a162);
+            
+        
+
+        circle_marker_f7c438fd76e19f5e13c2c737e625b343.bindPopup(popup_c0bdc093b1bfe0933947718b82f01558)
+        ;
+
+        
+    
+    
+            circle_marker_f7c438fd76e19f5e13c2c737e625b343.bindTooltip(
+                `<div>
+                     14 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de40fead03f56115a9a113b2d9ba8e1b = L.circleMarker(
+                [-7.85931, 110.3555],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_1970748553bacd0beb1d99a3d8e02ec5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d70a520a522b0b801d1f2aeb3c166823 = $(`<div id="html_d70a520a522b0b801d1f2aeb3c166823" style="width: 100.0%; height: 100.0%;"><b>ID 15</b><br>-7.859310, 110.355500<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Panggungharjo<br>Status batas: indicative</div>`)[0];
+                popup_1970748553bacd0beb1d99a3d8e02ec5.setContent(html_d70a520a522b0b801d1f2aeb3c166823);
+            
+        
+
+        circle_marker_de40fead03f56115a9a113b2d9ba8e1b.bindPopup(popup_1970748553bacd0beb1d99a3d8e02ec5)
+        ;
+
+        
+    
+    
+            circle_marker_de40fead03f56115a9a113b2d9ba8e1b.bindTooltip(
+                `<div>
+                     15 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eab74e40402f6e6696dc705c302eff17 = L.circleMarker(
+                [-7.86253, 110.3537],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_dfe3312373de8be21b59987c6f5259cc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4adf3e7849da3090de80310cabb43915 = $(`<div id="html_4adf3e7849da3090de80310cabb43915" style="width: 100.0%; height: 100.0%;"><b>ID 16</b><br>-7.862530, 110.353700<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Sewon<br>L4 desa/kelurahan: Timbulharjo<br>Status batas: indicative</div>`)[0];
+                popup_dfe3312373de8be21b59987c6f5259cc.setContent(html_4adf3e7849da3090de80310cabb43915);
+            
+        
+
+        circle_marker_eab74e40402f6e6696dc705c302eff17.bindPopup(popup_dfe3312373de8be21b59987c6f5259cc)
+        ;
+
+        
+    
+    
+            circle_marker_eab74e40402f6e6696dc705c302eff17.bindTooltip(
+                `<div>
+                     16 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80bdddfc07ac7e7926dbc8373e58e7ac = L.circleMarker(
+                [-7.93782, 110.4522],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_537612c421a19973ceb0d97a9c5e060f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d47f2b2a89cd69591c7faf7893008eae = $(`<div id="html_d47f2b2a89cd69591c7faf7893008eae" style="width: 100.0%; height: 100.0%;"><b>ID 17</b><br>-7.937820, 110.452200<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Dlingo<br>L4 desa/kelurahan: Muntuk<br>Status batas: indicative</div>`)[0];
+                popup_537612c421a19973ceb0d97a9c5e060f.setContent(html_d47f2b2a89cd69591c7faf7893008eae);
+            
+        
+
+        circle_marker_80bdddfc07ac7e7926dbc8373e58e7ac.bindPopup(popup_537612c421a19973ceb0d97a9c5e060f)
+        ;
+
+        
+    
+    
+            circle_marker_80bdddfc07ac7e7926dbc8373e58e7ac.bindTooltip(
+                `<div>
+                     17 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ac81ac97749ad662c880da7f223cf82 = L.circleMarker(
+                [-7.91276, 110.4556],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_cfdf4aa2ae61389c1d8e3d0da16e4acb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c7fe0334aebdf26ac646b5d5a4cdf307 = $(`<div id="html_c7fe0334aebdf26ac646b5d5a4cdf307" style="width: 100.0%; height: 100.0%;"><b>ID 18</b><br>-7.912760, 110.455600<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Dlingo<br>L4 desa/kelurahan: Muntuk<br>Status batas: indicative</div>`)[0];
+                popup_cfdf4aa2ae61389c1d8e3d0da16e4acb.setContent(html_c7fe0334aebdf26ac646b5d5a4cdf307);
+            
+        
+
+        circle_marker_7ac81ac97749ad662c880da7f223cf82.bindPopup(popup_cfdf4aa2ae61389c1d8e3d0da16e4acb)
+        ;
+
+        
+    
+    
+            circle_marker_7ac81ac97749ad662c880da7f223cf82.bindTooltip(
+                `<div>
+                     18 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c50c61e61fa76be6f67a33df58fa3458 = L.circleMarker(
+                [-7.96173, 110.4533],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_55f9a8b7e5d4ac7c2e0d329c39ded29b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_41fa5c6ce27d9dfaf9eadb8c404a43f9 = $(`<div id="html_41fa5c6ce27d9dfaf9eadb8c404a43f9" style="width: 100.0%; height: 100.0%;"><b>ID 19</b><br>-7.961730, 110.453300<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Dlingo<br>L4 desa/kelurahan: Dlingo<br>Status batas: indicative</div>`)[0];
+                popup_55f9a8b7e5d4ac7c2e0d329c39ded29b.setContent(html_41fa5c6ce27d9dfaf9eadb8c404a43f9);
+            
+        
+
+        circle_marker_c50c61e61fa76be6f67a33df58fa3458.bindPopup(popup_55f9a8b7e5d4ac7c2e0d329c39ded29b)
+        ;
+
+        
+    
+    
+            circle_marker_c50c61e61fa76be6f67a33df58fa3458.bindTooltip(
+                `<div>
+                     19 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5719a923362b9251d0bf73c677dd53f = L.circleMarker(
+                [-7.92775, 110.4057],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_23b1a86188a4b6b854308feff0f4b58c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8b6fbd9bb2abad1a97cb6c71c119c069 = $(`<div id="html_8b6fbd9bb2abad1a97cb6c71c119c069" style="width: 100.0%; height: 100.0%;"><b>ID 20</b><br>-7.927750, 110.405700<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Imogiri<br>L4 desa/kelurahan: Girirejo<br>Status batas: indicative</div>`)[0];
+                popup_23b1a86188a4b6b854308feff0f4b58c.setContent(html_8b6fbd9bb2abad1a97cb6c71c119c069);
+            
+        
+
+        circle_marker_b5719a923362b9251d0bf73c677dd53f.bindPopup(popup_23b1a86188a4b6b854308feff0f4b58c)
+        ;
+
+        
+    
+    
+            circle_marker_b5719a923362b9251d0bf73c677dd53f.bindTooltip(
+                `<div>
+                     20 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12d4dc9edc09a29bb073d60c52fd2c77 = L.circleMarker(
+                [-8.08586, 110.2531],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_f2b5d1cffcbfaa65faa81fc77ad93fbc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_557dd18b3ee99fd79a250c7563e1be3f = $(`<div id="html_557dd18b3ee99fd79a250c7563e1be3f" style="width: 100.0%; height: 100.0%;"><b>ID 21</b><br>-8.085860, 110.253100<br>Status: gagal<br>Status batas: di luar cakupan<br>Error: outside_coverage - Point is outside the area covered by this release.</div>`)[0];
+                popup_f2b5d1cffcbfaa65faa81fc77ad93fbc.setContent(html_557dd18b3ee99fd79a250c7563e1be3f);
+            
+        
+
+        circle_marker_12d4dc9edc09a29bb073d60c52fd2c77.bindPopup(popup_f2b5d1cffcbfaa65faa81fc77ad93fbc)
+        ;
+
+        
+    
+    
+            circle_marker_12d4dc9edc09a29bb073d60c52fd2c77.bindTooltip(
+                `<div>
+                     21 - gagal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a0be29c3f7e8ef68a71241ba2e81c16 = L.circleMarker(
+                [-8.18052, 110.373],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_b9c22464ac8c6f78890c376a184be559 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_dbd059fe847dadd93c59a554a10ce00b = $(`<div id="html_dbd059fe847dadd93c59a554a10ce00b" style="width: 100.0%; height: 100.0%;"><b>ID 22</b><br>-8.180520, 110.373000<br>Status: gagal<br>Status batas: di luar cakupan<br>Error: outside_coverage - Point is outside the area covered by this release.</div>`)[0];
+                popup_b9c22464ac8c6f78890c376a184be559.setContent(html_dbd059fe847dadd93c59a554a10ce00b);
+            
+        
+
+        circle_marker_6a0be29c3f7e8ef68a71241ba2e81c16.bindPopup(popup_b9c22464ac8c6f78890c376a184be559)
+        ;
+
+        
+    
+    
+            circle_marker_6a0be29c3f7e8ef68a71241ba2e81c16.bindTooltip(
+                `<div>
+                     22 - gagal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b3a92af563b1a2b7b2c8621e63cfce0 = L.circleMarker(
+                [-7.77852, 110.2487],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_20e07d61409d45a6b4618cfde10262e4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d5aa06b2041b318f2fb9263b74bd9455 = $(`<div id="html_d5aa06b2041b318f2fb9263b74bd9455" style="width: 100.0%; height: 100.0%;"><b>ID 23</b><br>-7.778520, 110.248700<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Moyudan<br>L4 desa/kelurahan: Sumberagung<br>Status batas: indicative</div>`)[0];
+                popup_20e07d61409d45a6b4618cfde10262e4.setContent(html_d5aa06b2041b318f2fb9263b74bd9455);
+            
+        
+
+        circle_marker_1b3a92af563b1a2b7b2c8621e63cfce0.bindPopup(popup_20e07d61409d45a6b4618cfde10262e4)
+        ;
+
+        
+    
+    
+            circle_marker_1b3a92af563b1a2b7b2c8621e63cfce0.bindTooltip(
+                `<div>
+                     23 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21d9f6d485656ed01e64ae3f5910a8dc = L.circleMarker(
+                [-7.89141, 110.2546],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_60e5257dd4f4433dde6f80505fb5598c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2b28845668bebc13e505768f8a66d18f = $(`<div id="html_2b28845668bebc13e505768f8a66d18f" style="width: 100.0%; height: 100.0%;"><b>ID 24</b><br>-7.891410, 110.254600<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Kulon Progo<br>L3 kecamatan: Lendah<br>L4 desa/kelurahan: Ngentakrejo<br>Status batas: indicative</div>`)[0];
+                popup_60e5257dd4f4433dde6f80505fb5598c.setContent(html_2b28845668bebc13e505768f8a66d18f);
+            
+        
+
+        circle_marker_21d9f6d485656ed01e64ae3f5910a8dc.bindPopup(popup_60e5257dd4f4433dde6f80505fb5598c)
+        ;
+
+        
+    
+    
+            circle_marker_21d9f6d485656ed01e64ae3f5910a8dc.bindTooltip(
+                `<div>
+                     24 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47fd4f6c8ac395d74f9366f65fe49dbd = L.circleMarker(
+                [-7.63036, 110.4201],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_af219e11065d38e91aa4b648453460ab = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8de0d2bd59290a5a7100527edd041472 = $(`<div id="html_8de0d2bd59290a5a7100527edd041472" style="width: 100.0%; height: 100.0%;"><b>ID 25</b><br>-7.630360, 110.420100<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Pakem<br>L4 desa/kelurahan: Hargobinangun<br>Status batas: indicative</div>`)[0];
+                popup_af219e11065d38e91aa4b648453460ab.setContent(html_8de0d2bd59290a5a7100527edd041472);
+            
+        
+
+        circle_marker_47fd4f6c8ac395d74f9366f65fe49dbd.bindPopup(popup_af219e11065d38e91aa4b648453460ab)
+        ;
+
+        
+    
+    
+            circle_marker_47fd4f6c8ac395d74f9366f65fe49dbd.bindTooltip(
+                `<div>
+                     25 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e1cbcf2c266b50d89c8699fbcb552bf = L.circleMarker(
+                [-7.81892, 110.3739],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_bb91ba61c4ef4075f41a1e6ce8933efa = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5e59722c5bbc7e020bbe6d3b50c997ad = $(`<div id="html_5e59722c5bbc7e020bbe6d3b50c997ad" style="width: 100.0%; height: 100.0%;"><b>ID 26</b><br>-7.818920, 110.373900<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Brontokusuman<br>Status batas: indicative</div>`)[0];
+                popup_bb91ba61c4ef4075f41a1e6ce8933efa.setContent(html_5e59722c5bbc7e020bbe6d3b50c997ad);
+            
+        
+
+        circle_marker_8e1cbcf2c266b50d89c8699fbcb552bf.bindPopup(popup_bb91ba61c4ef4075f41a1e6ce8933efa)
+        ;
+
+        
+    
+    
+            circle_marker_8e1cbcf2c266b50d89c8699fbcb552bf.bindTooltip(
+                `<div>
+                     26 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a05229d0c30bee6093de6cb5b02b0fe = L.circleMarker(
+                [-7.781634, 110.341626],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_7988bf06fbfe27415cedc9acfd29fa68 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_314fc2625c2c41a19ed482dae812173c = $(`<div id="html_314fc2625c2c41a19ed482dae812173c" style="width: 100.0%; height: 100.0%;"><b>ID 27</b><br>-7.781634, 110.341626<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Gamping<br>L4 desa/kelurahan: Banyuraden<br>Status batas: indicative</div>`)[0];
+                popup_7988bf06fbfe27415cedc9acfd29fa68.setContent(html_314fc2625c2c41a19ed482dae812173c);
+            
+        
+
+        circle_marker_5a05229d0c30bee6093de6cb5b02b0fe.bindPopup(popup_7988bf06fbfe27415cedc9acfd29fa68)
+        ;
+
+        
+    
+    
+            circle_marker_5a05229d0c30bee6093de6cb5b02b0fe.bindTooltip(
+                `<div>
+                     27 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0fccc8339be6e44942a5ca51d7e57ef = L.circleMarker(
+                [-7.803498, 110.354509],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_d02b38af6f9e1afdf6cae94e48428df7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6d04b61827db1ed3b44571a0063baa2e = $(`<div id="html_6d04b61827db1ed3b44571a0063baa2e" style="width: 100.0%; height: 100.0%;"><b>ID 28</b><br>-7.803498, 110.354509<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Ngampilan<br>L4 desa/kelurahan: Notoprajan<br>Status batas: indicative</div>`)[0];
+                popup_d02b38af6f9e1afdf6cae94e48428df7.setContent(html_6d04b61827db1ed3b44571a0063baa2e);
+            
+        
+
+        circle_marker_e0fccc8339be6e44942a5ca51d7e57ef.bindPopup(popup_d02b38af6f9e1afdf6cae94e48428df7)
+        ;
+
+        
+    
+    
+            circle_marker_e0fccc8339be6e44942a5ca51d7e57ef.bindTooltip(
+                `<div>
+                     28 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e9d6a25cb57da16831fa05e3cea1464 = L.circleMarker(
+                [-7.775812, 110.383985],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_5db4423044d43630e266077bbe136689 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a23dc81ebad26ab94e406db7041f2494 = $(`<div id="html_a23dc81ebad26ab94e406db7041f2494" style="width: 100.0%; height: 100.0%;"><b>ID 29</b><br>-7.775812, 110.383985<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_5db4423044d43630e266077bbe136689.setContent(html_a23dc81ebad26ab94e406db7041f2494);
+            
+        
+
+        circle_marker_4e9d6a25cb57da16831fa05e3cea1464.bindPopup(popup_5db4423044d43630e266077bbe136689)
+        ;
+
+        
+    
+    
+            circle_marker_4e9d6a25cb57da16831fa05e3cea1464.bindTooltip(
+                `<div>
+                     29 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8bb9835e85cbfc77e3cac1daa78eee7 = L.circleMarker(
+                [-7.766469, 110.345651],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_fd7b987c9360666fa7e60aa51bc628ab = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f38f7058ad19b562e3e16790c2d89f35 = $(`<div id="html_f38f7058ad19b562e3e16790c2d89f35" style="width: 100.0%; height: 100.0%;"><b>ID 30</b><br>-7.766469, 110.345651<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Gamping<br>L4 desa/kelurahan: Trihanggo<br>Status batas: indicative</div>`)[0];
+                popup_fd7b987c9360666fa7e60aa51bc628ab.setContent(html_f38f7058ad19b562e3e16790c2d89f35);
+            
+        
+
+        circle_marker_b8bb9835e85cbfc77e3cac1daa78eee7.bindPopup(popup_fd7b987c9360666fa7e60aa51bc628ab)
+        ;
+
+        
+    
+    
+            circle_marker_b8bb9835e85cbfc77e3cac1daa78eee7.bindTooltip(
+                `<div>
+                     30 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9ffe8d92283ff0329a5ba47b6e952a0 = L.circleMarker(
+                [-7.794685, 110.341937],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_0e50f1a9a47f49649ac749bb32681e38 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6db7c82d3ab90868964c835e688efd84 = $(`<div id="html_6db7c82d3ab90868964c835e688efd84" style="width: 100.0%; height: 100.0%;"><b>ID 31</b><br>-7.794685, 110.341937<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Kasihan<br>L4 desa/kelurahan: Ngestiharjo<br>Status batas: indicative</div>`)[0];
+                popup_0e50f1a9a47f49649ac749bb32681e38.setContent(html_6db7c82d3ab90868964c835e688efd84);
+            
+        
+
+        circle_marker_f9ffe8d92283ff0329a5ba47b6e952a0.bindPopup(popup_0e50f1a9a47f49649ac749bb32681e38)
+        ;
+
+        
+    
+    
+            circle_marker_f9ffe8d92283ff0329a5ba47b6e952a0.bindTooltip(
+                `<div>
+                     31 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb4221aea75bfb3f909f4cea8a17ce97 = L.circleMarker(
+                [-7.806882, 110.372848],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_84779e5c4592e889ed712be9ac40f9ff = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a6f130a364500405f1aaa1c53aa9ede2 = $(`<div id="html_a6f130a364500405f1aaa1c53aa9ede2" style="width: 100.0%; height: 100.0%;"><b>ID 32</b><br>-7.806882, 110.372848<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Gondomanan<br>L4 desa/kelurahan: Prawirodirjan<br>Status batas: indicative</div>`)[0];
+                popup_84779e5c4592e889ed712be9ac40f9ff.setContent(html_a6f130a364500405f1aaa1c53aa9ede2);
+            
+        
+
+        circle_marker_bb4221aea75bfb3f909f4cea8a17ce97.bindPopup(popup_84779e5c4592e889ed712be9ac40f9ff)
+        ;
+
+        
+    
+    
+            circle_marker_bb4221aea75bfb3f909f4cea8a17ce97.bindTooltip(
+                `<div>
+                     32 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d707c93719454213db406771d1320291 = L.circleMarker(
+                [-7.818408, 110.352924],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_3090a00a279cd58c70af96241b06061b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_48138faa44bae784007a0cb15fe166e4 = $(`<div id="html_48138faa44bae784007a0cb15fe166e4" style="width: 100.0%; height: 100.0%;"><b>ID 33</b><br>-7.818408, 110.352924<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mantrijeron<br>L4 desa/kelurahan: Gedongkiwo<br>Status batas: indicative</div>`)[0];
+                popup_3090a00a279cd58c70af96241b06061b.setContent(html_48138faa44bae784007a0cb15fe166e4);
+            
+        
+
+        circle_marker_d707c93719454213db406771d1320291.bindPopup(popup_3090a00a279cd58c70af96241b06061b)
+        ;
+
+        
+    
+    
+            circle_marker_d707c93719454213db406771d1320291.bindTooltip(
+                `<div>
+                     33 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c3d833e62ddb6e5c9342511c8d58544 = L.circleMarker(
+                [-7.781007, 110.375421],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_48fade9eb344315d0aaf5ee4918d8358 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_de5a238d9f5b0a4dc3dd7a8c3fb111a8 = $(`<div id="html_de5a238d9f5b0a4dc3dd7a8c3fb111a8" style="width: 100.0%; height: 100.0%;"><b>ID 34</b><br>-7.781007, 110.375421<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Gondokusuman<br>L4 desa/kelurahan: Terban<br>Status batas: indicative</div>`)[0];
+                popup_48fade9eb344315d0aaf5ee4918d8358.setContent(html_de5a238d9f5b0a4dc3dd7a8c3fb111a8);
+            
+        
+
+        circle_marker_2c3d833e62ddb6e5c9342511c8d58544.bindPopup(popup_48fade9eb344315d0aaf5ee4918d8358)
+        ;
+
+        
+    
+    
+            circle_marker_2c3d833e62ddb6e5c9342511c8d58544.bindTooltip(
+                `<div>
+                     34 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0cd4b2cad44863c534a175ac698fbee5 = L.circleMarker(
+                [-7.806774, 110.378302],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_cea080246161d5caa8ec00f8523f43a3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_534cdd252f590417ddfb2888f0e5ab71 = $(`<div id="html_534cdd252f590417ddfb2888f0e5ab71" style="width: 100.0%; height: 100.0%;"><b>ID 35</b><br>-7.806774, 110.378302<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mergangsan<br>L4 desa/kelurahan: Wirogunan<br>Status batas: indicative</div>`)[0];
+                popup_cea080246161d5caa8ec00f8523f43a3.setContent(html_534cdd252f590417ddfb2888f0e5ab71);
+            
+        
+
+        circle_marker_0cd4b2cad44863c534a175ac698fbee5.bindPopup(popup_cea080246161d5caa8ec00f8523f43a3)
+        ;
+
+        
+    
+    
+            circle_marker_0cd4b2cad44863c534a175ac698fbee5.bindTooltip(
+                `<div>
+                     35 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b53c2a693c8b0a026b25fd0e1b27ed80 = L.circleMarker(
+                [-7.771434, 110.340422],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_50c27c2f5add1ab04ac685e7ff21c658 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_044a889f0e89c2f9f575230f8ff2d788 = $(`<div id="html_044a889f0e89c2f9f575230f8ff2d788" style="width: 100.0%; height: 100.0%;"><b>ID 36</b><br>-7.771434, 110.340422<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Gamping<br>L4 desa/kelurahan: Nogotirto<br>Status batas: indicative</div>`)[0];
+                popup_50c27c2f5add1ab04ac685e7ff21c658.setContent(html_044a889f0e89c2f9f575230f8ff2d788);
+            
+        
+
+        circle_marker_b53c2a693c8b0a026b25fd0e1b27ed80.bindPopup(popup_50c27c2f5add1ab04ac685e7ff21c658)
+        ;
+
+        
+    
+    
+            circle_marker_b53c2a693c8b0a026b25fd0e1b27ed80.bindTooltip(
+                `<div>
+                     36 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af0c7c7a223c016b944e4888991dfcb1 = L.circleMarker(
+                [-7.771651, 110.385379],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_9c1bbc51f754e1185d116623129f687f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0f414838c6feccc9d949ee44944e7bcb = $(`<div id="html_0f414838c6feccc9d949ee44944e7bcb" style="width: 100.0%; height: 100.0%;"><b>ID 37</b><br>-7.771651, 110.385379<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_9c1bbc51f754e1185d116623129f687f.setContent(html_0f414838c6feccc9d949ee44944e7bcb);
+            
+        
+
+        circle_marker_af0c7c7a223c016b944e4888991dfcb1.bindPopup(popup_9c1bbc51f754e1185d116623129f687f)
+        ;
+
+        
+    
+    
+            circle_marker_af0c7c7a223c016b944e4888991dfcb1.bindTooltip(
+                `<div>
+                     37 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_350c952fd7ef78a6557bea752a37e08a = L.circleMarker(
+                [-7.799585, 110.350106],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_26491d483f3a49cce0cb6a6b2d4b2c2f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ad602f171077c89fa09cbd23b5bb549f = $(`<div id="html_ad602f171077c89fa09cbd23b5bb549f" style="width: 100.0%; height: 100.0%;"><b>ID 38</b><br>-7.799585, 110.350106<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Wirobrajan<br>L4 desa/kelurahan: Pakuncen<br>Status batas: indicative</div>`)[0];
+                popup_26491d483f3a49cce0cb6a6b2d4b2c2f.setContent(html_ad602f171077c89fa09cbd23b5bb549f);
+            
+        
+
+        circle_marker_350c952fd7ef78a6557bea752a37e08a.bindPopup(popup_26491d483f3a49cce0cb6a6b2d4b2c2f)
+        ;
+
+        
+    
+    
+            circle_marker_350c952fd7ef78a6557bea752a37e08a.bindTooltip(
+                `<div>
+                     38 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_082146c513cda924fd2de17611a14366 = L.circleMarker(
+                [-7.762567, 110.361879],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_dc09344e200061a37160e26256ff8f23 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ec04648910352570f25a0703a8dcfed1 = $(`<div id="html_ec04648910352570f25a0703a8dcfed1" style="width: 100.0%; height: 100.0%;"><b>ID 39</b><br>-7.762567, 110.361879<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Mlati<br>L4 desa/kelurahan: Sinduadi<br>Status batas: indicative</div>`)[0];
+                popup_dc09344e200061a37160e26256ff8f23.setContent(html_ec04648910352570f25a0703a8dcfed1);
+            
+        
+
+        circle_marker_082146c513cda924fd2de17611a14366.bindPopup(popup_dc09344e200061a37160e26256ff8f23)
+        ;
+
+        
+    
+    
+            circle_marker_082146c513cda924fd2de17611a14366.bindTooltip(
+                `<div>
+                     39 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a386f2948cece3d09628d6a0a4ad03df = L.circleMarker(
+                [-7.814435, 110.346287],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_adeed73c4d45b166a186890d9c27ef44 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_dd3ba99c9f26c5586bf27baefccf0f36 = $(`<div id="html_dd3ba99c9f26c5586bf27baefccf0f36" style="width: 100.0%; height: 100.0%;"><b>ID 40</b><br>-7.814435, 110.346287<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Kasihan<br>L4 desa/kelurahan: Ngestiharjo<br>Status batas: indicative</div>`)[0];
+                popup_adeed73c4d45b166a186890d9c27ef44.setContent(html_dd3ba99c9f26c5586bf27baefccf0f36);
+            
+        
+
+        circle_marker_a386f2948cece3d09628d6a0a4ad03df.bindPopup(popup_adeed73c4d45b166a186890d9c27ef44)
+        ;
+
+        
+    
+    
+            circle_marker_a386f2948cece3d09628d6a0a4ad03df.bindTooltip(
+                `<div>
+                     40 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_579fa518ffa5f1100196d233cc37b1be = L.circleMarker(
+                [-7.76915, 110.379242],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_0325cc450cccfd1c2bd2c61a50b8978e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2c419a8dc52247c0b97f88ae8f2e0c61 = $(`<div id="html_2c419a8dc52247c0b97f88ae8f2e0c61" style="width: 100.0%; height: 100.0%;"><b>ID 41</b><br>-7.769150, 110.379242<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_0325cc450cccfd1c2bd2c61a50b8978e.setContent(html_2c419a8dc52247c0b97f88ae8f2e0c61);
+            
+        
+
+        circle_marker_579fa518ffa5f1100196d233cc37b1be.bindPopup(popup_0325cc450cccfd1c2bd2c61a50b8978e)
+        ;
+
+        
+    
+    
+            circle_marker_579fa518ffa5f1100196d233cc37b1be.bindTooltip(
+                `<div>
+                     41 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a840ad04947567d774b2a18f3175f870 = L.circleMarker(
+                [-7.771572, 110.387433],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_238a9719b38d4c966085fc939a7d81d0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_da5329fe4cc9ca42ed26ca30d4f9eb5e = $(`<div id="html_da5329fe4cc9ca42ed26ca30d4f9eb5e" style="width: 100.0%; height: 100.0%;"><b>ID 42</b><br>-7.771572, 110.387433<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_238a9719b38d4c966085fc939a7d81d0.setContent(html_da5329fe4cc9ca42ed26ca30d4f9eb5e);
+            
+        
+
+        circle_marker_a840ad04947567d774b2a18f3175f870.bindPopup(popup_238a9719b38d4c966085fc939a7d81d0)
+        ;
+
+        
+    
+    
+            circle_marker_a840ad04947567d774b2a18f3175f870.bindTooltip(
+                `<div>
+                     42 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_658e47a63258fe8f24a73dcfeadbdfdc = L.circleMarker(
+                [-7.787826, 110.403253],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_02957242e8bc2d32ebb7c540f7fe8918 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6ae1c6fdf7c2e247d973ce5b4f74e314 = $(`<div id="html_6ae1c6fdf7c2e247d973ce5b4f74e314" style="width: 100.0%; height: 100.0%;"><b>ID 43</b><br>-7.787826, 110.403253<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Bantul<br>L3 kecamatan: Banguntapan<br>L4 desa/kelurahan: Banguntapan<br>Status batas: indicative</div>`)[0];
+                popup_02957242e8bc2d32ebb7c540f7fe8918.setContent(html_6ae1c6fdf7c2e247d973ce5b4f74e314);
+            
+        
+
+        circle_marker_658e47a63258fe8f24a73dcfeadbdfdc.bindPopup(popup_02957242e8bc2d32ebb7c540f7fe8918)
+        ;
+
+        
+    
+    
+            circle_marker_658e47a63258fe8f24a73dcfeadbdfdc.bindTooltip(
+                `<div>
+                     43 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71cb590704234c154b573c6022e72be9 = L.circleMarker(
+                [-7.797288, 110.375883],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_3de449037be5d7adfa972e118fea0e36 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8eec59622e69e45bb8e53f2462194598 = $(`<div id="html_8eec59622e69e45bb8e53f2462194598" style="width: 100.0%; height: 100.0%;"><b>ID 44</b><br>-7.797288, 110.375883<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Pakualaman<br>L4 desa/kelurahan: Purwokinanti<br>Status batas: indicative</div>`)[0];
+                popup_3de449037be5d7adfa972e118fea0e36.setContent(html_8eec59622e69e45bb8e53f2462194598);
+            
+        
+
+        circle_marker_71cb590704234c154b573c6022e72be9.bindPopup(popup_3de449037be5d7adfa972e118fea0e36)
+        ;
+
+        
+    
+    
+            circle_marker_71cb590704234c154b573c6022e72be9.bindTooltip(
+                `<div>
+                     44 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca93eee14b890dd8bc056d76277425cd = L.circleMarker(
+                [-7.770236, 110.380204],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_9ecf8f49fa2bce1a6c511b323cd1dbc3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_abb0e927b209344a77db3ecbfc005aec = $(`<div id="html_abb0e927b209344a77db3ecbfc005aec" style="width: 100.0%; height: 100.0%;"><b>ID 45</b><br>-7.770236, 110.380204<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_9ecf8f49fa2bce1a6c511b323cd1dbc3.setContent(html_abb0e927b209344a77db3ecbfc005aec);
+            
+        
+
+        circle_marker_ca93eee14b890dd8bc056d76277425cd.bindPopup(popup_9ecf8f49fa2bce1a6c511b323cd1dbc3)
+        ;
+
+        
+    
+    
+            circle_marker_ca93eee14b890dd8bc056d76277425cd.bindTooltip(
+                `<div>
+                     45 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07b6196718f1cc9c6f416a64fcc9400d = L.circleMarker(
+                [-7.768298, 110.377528],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_3a098f6a27cc7a71008a502c5758c93b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e4040d8a0123c9bda4ee47c0e18ea532 = $(`<div id="html_e4040d8a0123c9bda4ee47c0e18ea532" style="width: 100.0%; height: 100.0%;"><b>ID 46</b><br>-7.768298, 110.377528<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_3a098f6a27cc7a71008a502c5758c93b.setContent(html_e4040d8a0123c9bda4ee47c0e18ea532);
+            
+        
+
+        circle_marker_07b6196718f1cc9c6f416a64fcc9400d.bindPopup(popup_3a098f6a27cc7a71008a502c5758c93b)
+        ;
+
+        
+    
+    
+            circle_marker_07b6196718f1cc9c6f416a64fcc9400d.bindTooltip(
+                `<div>
+                     46 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_961bbb10e85440d726b2850e22a3ae5b = L.circleMarker(
+                [-7.777726, 110.342979],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_da0322a5eba09955a5530baacd39b915 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e7f37bde4eb97bcfd36186e4889de878 = $(`<div id="html_e7f37bde4eb97bcfd36186e4889de878" style="width: 100.0%; height: 100.0%;"><b>ID 47</b><br>-7.777726, 110.342979<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Gamping<br>L4 desa/kelurahan: Nogotirto<br>Status batas: indicative</div>`)[0];
+                popup_da0322a5eba09955a5530baacd39b915.setContent(html_e7f37bde4eb97bcfd36186e4889de878);
+            
+        
+
+        circle_marker_961bbb10e85440d726b2850e22a3ae5b.bindPopup(popup_da0322a5eba09955a5530baacd39b915)
+        ;
+
+        
+    
+    
+            circle_marker_961bbb10e85440d726b2850e22a3ae5b.bindTooltip(
+                `<div>
+                     47 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1d1316dff25a355c2a419a52399340e = L.circleMarker(
+                [-7.806326, 110.35881],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_279305a88079604eb3301bc07547a460 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_10408769c7727e5439304b5868755eec = $(`<div id="html_10408769c7727e5439304b5868755eec" style="width: 100.0%; height: 100.0%;"><b>ID 48</b><br>-7.806326, 110.358810<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Kraton<br>L4 desa/kelurahan: Kadipaten<br>Status batas: indicative</div>`)[0];
+                popup_279305a88079604eb3301bc07547a460.setContent(html_10408769c7727e5439304b5868755eec);
+            
+        
+
+        circle_marker_b1d1316dff25a355c2a419a52399340e.bindPopup(popup_279305a88079604eb3301bc07547a460)
+        ;
+
+        
+    
+    
+            circle_marker_b1d1316dff25a355c2a419a52399340e.bindTooltip(
+                `<div>
+                     48 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3bebee837609081bd43ed6bf61cd277 = L.circleMarker(
+                [-7.815212, 110.355131],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_321131bd2265392dcbb55b78a6978a09 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e3fba66a2685704f1f6a596fae81dfdd = $(`<div id="html_e3fba66a2685704f1f6a596fae81dfdd" style="width: 100.0%; height: 100.0%;"><b>ID 49</b><br>-7.815212, 110.355131<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mantrijeron<br>L4 desa/kelurahan: Gedongkiwo<br>Status batas: indicative</div>`)[0];
+                popup_321131bd2265392dcbb55b78a6978a09.setContent(html_e3fba66a2685704f1f6a596fae81dfdd);
+            
+        
+
+        circle_marker_e3bebee837609081bd43ed6bf61cd277.bindPopup(popup_321131bd2265392dcbb55b78a6978a09)
+        ;
+
+        
+    
+    
+            circle_marker_e3bebee837609081bd43ed6bf61cd277.bindTooltip(
+                `<div>
+                     49 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1add06383d4bc6de53ccb2b189d4413 = L.circleMarker(
+                [-7.81394, 110.358068],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_8d21594416118ab85f5151f9014ab87b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6dcce2dd8c1ceb8aac47b1feef602177 = $(`<div id="html_6dcce2dd8c1ceb8aac47b1feef602177" style="width: 100.0%; height: 100.0%;"><b>ID 50</b><br>-7.813940, 110.358068<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Mantrijeron<br>L4 desa/kelurahan: Suryodiningratan<br>Status batas: indicative</div>`)[0];
+                popup_8d21594416118ab85f5151f9014ab87b.setContent(html_6dcce2dd8c1ceb8aac47b1feef602177);
+            
+        
+
+        circle_marker_a1add06383d4bc6de53ccb2b189d4413.bindPopup(popup_8d21594416118ab85f5151f9014ab87b)
+        ;
+
+        
+    
+    
+            circle_marker_a1add06383d4bc6de53ccb2b189d4413.bindTooltip(
+                `<div>
+                     50 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24d56e1fb0556a58d0e110df8386d9f1 = L.circleMarker(
+                [-7.781859, 110.363714],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_0dc6f1f70d76d4ee5f2620e4c2784c6d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fac9faac22241ed315224d850676195a = $(`<div id="html_fac9faac22241ed315224d850676195a" style="width: 100.0%; height: 100.0%;"><b>ID 51</b><br>-7.781859, 110.363714<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Jetis<br>L4 desa/kelurahan: Cokrodiningratan<br>Status batas: indicative</div>`)[0];
+                popup_0dc6f1f70d76d4ee5f2620e4c2784c6d.setContent(html_fac9faac22241ed315224d850676195a);
+            
+        
+
+        circle_marker_24d56e1fb0556a58d0e110df8386d9f1.bindPopup(popup_0dc6f1f70d76d4ee5f2620e4c2784c6d)
+        ;
+
+        
+    
+    
+            circle_marker_24d56e1fb0556a58d0e110df8386d9f1.bindTooltip(
+                `<div>
+                     51 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cb99a4ef1c7d45e80773f7dc9597eff8 = L.circleMarker(
+                [-7.797789, 110.353618],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_e2c9a17ac72a45087358f46d2caa9e05 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4ba2ef52172e7ec9f017a96939e4c759 = $(`<div id="html_4ba2ef52172e7ec9f017a96939e4c759" style="width: 100.0%; height: 100.0%;"><b>ID 52</b><br>-7.797789, 110.353618<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Wirobrajan<br>L4 desa/kelurahan: Pakuncen<br>Status batas: indicative</div>`)[0];
+                popup_e2c9a17ac72a45087358f46d2caa9e05.setContent(html_4ba2ef52172e7ec9f017a96939e4c759);
+            
+        
+
+        circle_marker_cb99a4ef1c7d45e80773f7dc9597eff8.bindPopup(popup_e2c9a17ac72a45087358f46d2caa9e05)
+        ;
+
+        
+    
+    
+            circle_marker_cb99a4ef1c7d45e80773f7dc9597eff8.bindTooltip(
+                `<div>
+                     52 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07f1c3162ac1fc6bdd53ca6263738dea = L.circleMarker(
+                [-7.803981, 110.400883],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_68583efb828235f8267541e9769dfc83 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9ebfe8d00e19a14310ce5edf9e72a609 = $(`<div id="html_9ebfe8d00e19a14310ce5edf9e72a609" style="width: 100.0%; height: 100.0%;"><b>ID 53</b><br>-7.803981, 110.400883<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Kotagede<br>L4 desa/kelurahan: Rejowinangun<br>Status batas: indicative</div>`)[0];
+                popup_68583efb828235f8267541e9769dfc83.setContent(html_9ebfe8d00e19a14310ce5edf9e72a609);
+            
+        
+
+        circle_marker_07f1c3162ac1fc6bdd53ca6263738dea.bindPopup(popup_68583efb828235f8267541e9769dfc83)
+        ;
+
+        
+    
+    
+            circle_marker_07f1c3162ac1fc6bdd53ca6263738dea.bindTooltip(
+                `<div>
+                     53 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a265e95e066f9f765913d8d22b76d134 = L.circleMarker(
+                [-7.781118, 110.379594],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_33b8098c3bed00adc1ac56cf0ccd1290 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0d7be604f1f227e25787854826532bd6 = $(`<div id="html_0d7be604f1f227e25787854826532bd6" style="width: 100.0%; height: 100.0%;"><b>ID 54</b><br>-7.781118, 110.379594<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Gondokusuman<br>L4 desa/kelurahan: Terban<br>Status batas: indicative</div>`)[0];
+                popup_33b8098c3bed00adc1ac56cf0ccd1290.setContent(html_0d7be604f1f227e25787854826532bd6);
+            
+        
+
+        circle_marker_a265e95e066f9f765913d8d22b76d134.bindPopup(popup_33b8098c3bed00adc1ac56cf0ccd1290)
+        ;
+
+        
+    
+    
+            circle_marker_a265e95e066f9f765913d8d22b76d134.bindTooltip(
+                `<div>
+                     54 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01f01388ae1f4b817e2ba9f82dbe115b = L.circleMarker(
+                [-7.809732, 110.387393],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_eba2df56e0fc5bfd899cdfbeb76b4930 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ec7595c8fd46b53b2c202669de83201d = $(`<div id="html_ec7595c8fd46b53b2c202669de83201d" style="width: 100.0%; height: 100.0%;"><b>ID 55</b><br>-7.809732, 110.387393<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Umbulharjo<br>L4 desa/kelurahan: Warungboto<br>Status batas: indicative</div>`)[0];
+                popup_eba2df56e0fc5bfd899cdfbeb76b4930.setContent(html_ec7595c8fd46b53b2c202669de83201d);
+            
+        
+
+        circle_marker_01f01388ae1f4b817e2ba9f82dbe115b.bindPopup(popup_eba2df56e0fc5bfd899cdfbeb76b4930)
+        ;
+
+        
+    
+    
+            circle_marker_01f01388ae1f4b817e2ba9f82dbe115b.bindTooltip(
+                `<div>
+                     55 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4eb91d484c0eaddf64f4c92728b425c = L.circleMarker(
+                [-7.810196, 110.364665],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_fd480e9aca330ead1a768622753f90b3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7ba8c5a99a9a1d868a7712ae703efb79 = $(`<div id="html_7ba8c5a99a9a1d868a7712ae703efb79" style="width: 100.0%; height: 100.0%;"><b>ID 56</b><br>-7.810196, 110.364665<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Kraton<br>L4 desa/kelurahan: Panembahan<br>Status batas: indicative</div>`)[0];
+                popup_fd480e9aca330ead1a768622753f90b3.setContent(html_7ba8c5a99a9a1d868a7712ae703efb79);
+            
+        
+
+        circle_marker_a4eb91d484c0eaddf64f4c92728b425c.bindPopup(popup_fd480e9aca330ead1a768622753f90b3)
+        ;
+
+        
+    
+    
+            circle_marker_a4eb91d484c0eaddf64f4c92728b425c.bindTooltip(
+                `<div>
+                     56 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3299698d8ea8c16db91e91f6a737a61d = L.circleMarker(
+                [-7.760629, 110.3816],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_6cf20d7b6cab04c94cab722287b328e5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1e9b7de2d12f261d2b9006eb0d90fdc7 = $(`<div id="html_1e9b7de2d12f261d2b9006eb0d90fdc7" style="width: 100.0%; height: 100.0%;"><b>ID 57</b><br>-7.760629, 110.381600<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kabupaten Sleman<br>L3 kecamatan: Depok<br>L4 desa/kelurahan: Caturtunggal<br>Status batas: indicative</div>`)[0];
+                popup_6cf20d7b6cab04c94cab722287b328e5.setContent(html_1e9b7de2d12f261d2b9006eb0d90fdc7);
+            
+        
+
+        circle_marker_3299698d8ea8c16db91e91f6a737a61d.bindPopup(popup_6cf20d7b6cab04c94cab722287b328e5)
+        ;
+
+        
+    
+    
+            circle_marker_3299698d8ea8c16db91e91f6a737a61d.bindTooltip(
+                `<div>
+                     57 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4b5d76e6a0d4e42dafd952d2743dd86b = L.circleMarker(
+                [-7.786583, 110.3845],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_19d9d47db950fccb623626b146c7da0b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c4233f3c57a13a3e48ccb48c7fc7d715 = $(`<div id="html_c4233f3c57a13a3e48ccb48c7fc7d715" style="width: 100.0%; height: 100.0%;"><b>ID 58</b><br>-7.786583, 110.384500<br>Status: ok<br>L0 negara: Indonesia<br>L1 provinsi: Daerah Istimewa Yogyakarta<br>L2 kabupaten/kota: Kota Yogyakarta<br>L3 kecamatan: Gondokusuman<br>L4 desa/kelurahan: Demangan<br>Status batas: indicative</div>`)[0];
+                popup_19d9d47db950fccb623626b146c7da0b.setContent(html_c4233f3c57a13a3e48ccb48c7fc7d715);
+            
+        
+
+        circle_marker_4b5d76e6a0d4e42dafd952d2743dd86b.bindPopup(popup_19d9d47db950fccb623626b146c7da0b)
+        ;
+
+        
+    
+    
+            circle_marker_4b5d76e6a0d4e42dafd952d2743dd86b.bindTooltip(
+                `<div>
+                     58 - ok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06fe77abe005be749bc8238c46e5e96c = L.circleMarker(
+                [0.0, 0.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_cfd5ec04b0c26c5118dd3a3cfec444e4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e1ba88177242346b9750231ee295bc29 = $(`<div id="html_e1ba88177242346b9750231ee295bc29" style="width: 100.0%; height: 100.0%;"><b>ID 59</b><br>0.000000, 0.000000<br>Status: gagal<br>Status batas: di luar cakupan<br>Error: outside_coverage - Point is outside the area covered by this release.</div>`)[0];
+                popup_cfd5ec04b0c26c5118dd3a3cfec444e4.setContent(html_e1ba88177242346b9750231ee295bc29);
+            
+        
+
+        circle_marker_06fe77abe005be749bc8238c46e5e96c.bindPopup(popup_cfd5ec04b0c26c5118dd3a3cfec444e4)
+        ;
+
+        
+    
+    
+            circle_marker_06fe77abe005be749bc8238c46e5e96c.bindTooltip(
+                `<div>
+                     59 - gagal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e0371a80b301cbed200eb3a17a12656 = L.circleMarker(
+                [-8.5, 110.0],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8);
+        
+    
+        var popup_b0abe1d02d536c226a9d75bc572b4995 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_11a8e58c5f3aac43aed1625674739fb1 = $(`<div id="html_11a8e58c5f3aac43aed1625674739fb1" style="width: 100.0%; height: 100.0%;"><b>ID 60</b><br>-8.500000, 110.000000<br>Status: gagal<br>Status batas: di luar cakupan<br>Error: outside_coverage - Point is outside the area covered by this release.</div>`)[0];
+                popup_b0abe1d02d536c226a9d75bc572b4995.setContent(html_11a8e58c5f3aac43aed1625674739fb1);
+            
+        
+
+        circle_marker_0e0371a80b301cbed200eb3a17a12656.bindPopup(popup_b0abe1d02d536c226a9d75bc572b4995)
+        ;
+
+        
+    
+    
+            circle_marker_0e0371a80b301cbed200eb3a17a12656.bindTooltip(
+                `<div>
+                     60 - gagal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8.addTo(map_3f2d443faec579f52fe402d4cc54c1d7);
+        
+    
+            var circle_marker_ab37548cf0d1c9f44d7dbd4c7a5fd8cb = L.circleMarker(
+                [-7.7981334517473835, 110.37242621331956],
+                {"bubblingMouseEvents": true, "color": "#0b5cad", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#0b5cad", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(map_3f2d443faec579f52fe402d4cc54c1d7);
+        
+    
+        var popup_553f2126111705bc680dd8bad8c5b0b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9dc133ccea0d10458be6932d15d95fe1 = $(`<div id="html_9dc133ccea0d10458be6932d15d95fe1" style="width: 100.0%; height: 100.0%;"><b>Kota Yogyakarta</b><br>Kode: 34.71<br>Rilis: 2027.Q1</div>`)[0];
+                popup_553f2126111705bc680dd8bad8c5b0b2.setContent(html_9dc133ccea0d10458be6932d15d95fe1);
+            
+        
+
+        circle_marker_ab37548cf0d1c9f44d7dbd4c7a5fd8cb.bindPopup(popup_553f2126111705bc680dd8bad8c5b0b2)
+        ;
+
+        
+    
+    
+            circle_marker_ab37548cf0d1c9f44d7dbd4c7a5fd8cb.bindTooltip(
+                `<div>
+                     34.71 Kota Yogyakarta
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_0dc0e571d72ed717810e01b2c273d5c8_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_36593576bad7f668125f5f26d0fbf3ef,
+                },
+                overlays :  {
+                    "Titik reverse geocoding" : feature_group_b9a0bd5a984d5de66f9f7b13a4c7cde8,
+                },
+            };
+            let layer_control_0dc0e571d72ed717810e01b2c273d5c8 = L.control.layers(
+                layer_control_0dc0e571d72ed717810e01b2c273d5c8_layers.base_layers,
+                layer_control_0dc0e571d72ed717810e01b2c273d5c8_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_3f2d443faec579f52fe402d4cc54c1d7);
+
+        
+</script>
+</html>

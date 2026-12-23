@@ -1,0 +1,74 @@
+{
+  "tugas": "Tugas 3 - Data Analyst (Python)",
+  "release": {
+    "version": "2027.Q1",
+    "released_at": "2026-12-22",
+    "changelog": "Menambah polygon kecamatan (7.265 dari 7.285) dan desa/kelurahan (83.194 dari 83.762) dari cahyadsn/wilayah_boundaries. Polygon provinsi dan kabupaten/kota kini juga dari sumber itu, menggantikan wilayah_level_1_2.sql pada 2026.Q4 yang luasnya menyimpang lebih dari 20% pada 102 kabupaten/kota (mis. Kota Semarang, Kota Kendari, Kota Pontianak). Kode dan nama sama dengan 2026.Q4. Unit tanpa polygon di sumber tetap berupa teks saja.",
+    "citation": "Kode dan nama wilayah administrasi sesuai Kepmendagri No 300.2.2-2138 Tahun 2025, dihimpun oleh Cahya DSN (https://github.com/cahyadsn/wilayah, lisensi MIT). Polygon provinsi, kabupaten/kota, kecamatan, dan desa/kelurahan dari https://github.com/cahyadsn/wilayah_boundaries (Cahya DSN, lisensi MIT, versi sederhana/simplified). Semua polygon bersifat indikatif."
+  },
+  "kabupaten": {
+    "code": "34.71",
+    "name": "Kota Yogyakarta",
+    "type": "kota",
+    "has_boundary": true,
+    "centroid": {
+      "lat": -7.7981334517473835,
+      "lon": 110.37242621331956
+    },
+    "bbox": [
+      110.34480091033376,
+      -7.839928598925709,
+      110.4035659987719,
+      -7.768221533297107
+    ]
+  },
+  "attribution": [
+    "Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025",
+    "Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified"
+  ],
+  "disclaimer": "Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).",
+  "boundary_status_kabupaten": "indicative",
+  "boundary_status_titik": [
+    "di luar cakupan",
+    "indicative"
+  ],
+  "level_counts": {
+    "2": 1,
+    "3": 14,
+    "4": 45
+  },
+  "type_counts": {
+    "kecamatan": 14,
+    "kelurahan": 45,
+    "kota": 1
+  },
+  "overall_boundary": {
+    "total": 60,
+    "with_boundary": 60,
+    "pct": 100.0
+  },
+  "geocoding": {
+    "input_rows": 60,
+    "output_rows": 60,
+    "unique_coordinates": 59,
+    "locate_calls": 59,
+    "coordinate_cache_hits": 1
+  },
+  "checks": {
+    "input_rows": 60,
+    "output_rows": 60,
+    "rows_equal": true
+  },
+  "outputs": {
+    "csv": "outputs/output_lokasi.csv",
+    "geojson": "outputs/output_lokasi.geojson",
+    "ringkasan": "outputs/ringkasan_wilayah.json",
+    "grafik": "outputs/grafik_kelengkapan.html",
+    "peta": "outputs/peta_lokasi.html"
+  },
+  "hashes": {
+    "output_lokasi.csv": "239f1064253aae9cd3d987078f14364c89a66cfec76d1cb972b1ae29e7be2205",
+    "output_lokasi.geojson": "536f3792c47c9ec49d6c220e145d7e0cbcdf8bfae159690a90a0f02f5b44d570",
+    "ringkasan_wilayah.json": "b10583dc2d3e3ba7cfaefb136fefac926d6ea21b097c11ff03fcbd64d202e15b"
+  }
+}

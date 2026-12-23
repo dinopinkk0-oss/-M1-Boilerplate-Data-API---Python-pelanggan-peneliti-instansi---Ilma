@@ -1,166 +1,251 @@
-# geospatial-api-client
+# Tugas 3 — Data Analyst (Python) | HI Spatial Geo API
 
-Boilerplate Python untuk memperkaya file CSV berisi titik lokasi (`id, lat, lng`)
-dengan data wilayah administratif dan elevasi dari Geospatial API. Proyek ini
-juga menyertakan client HTTP kecil dan pengujian pytest untuk kontrak API v1.
+Boilerplate satu file (`main.py`) untuk:
 
-## Prasyarat
+1. memilih dan **mengunci satu rilis** dari `/releases`;
+2. menelusuri **seluruh kecamatan dan desa/kelurahan** di bawah satu kabupaten/kota
+   memakai `/regions` per tingkat (`parent` hanya menyaring anak langsung);
+3. membuat **ringkasan jumlah unit per level/type** dan persentase `has_boundary`;
+4. melakukan **reverse geocoding massal** dari CSV (`id,lat,lon`) memakai `/locate`;
+5. menulis **CSV, GeoJSON, ringkasan JSON, grafik HTML, dan peta HTML**;
+6. mencatat titik yang gagal (mis. di laut) tanpa menghentikan proses.
 
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/)
+Hasil contoh memakai rilis **2027.Q1** dan **Kota Yogyakarta (`34.71`)**.
 
-## Menjalankan dari clone (≤ 5 menit)
+![Hasil terminal](docs/hasil_terminal.png)
+
+![Grafik kelengkapan polygon](docs/grafik_kelengkapan.png)
+
+Visual interaktif:
+
+- [`outputs/grafik_kelengkapan.html`](outputs/grafik_kelengkapan.html)
+- [`outputs/peta_lokasi.html`](outputs/peta_lokasi.html)
+
+## Hasil eksekusi contoh
+
+| Item | Nilai |
+|---|---|
+| Rilis | `2027.Q1` (2026-12-22) |
+| Kabupaten/kota | `34.71` Kota Yogyakarta |
+| Unit wilayah | 1 kota + 14 kecamatan + 45 desa/kelurahan = **60** |
+| Unit punya polygon | **60/60 (100%)** pada contoh ini |
+| Titik input | **60** baris (`input_lokasi.csv`) |
+| Titik output | **60** baris (sama dengan input) |
+| Berhasil di-locate | **56** |
+| Gagal / di luar cakupan | **4** (`outside_coverage`, tetap tercatat) |
+| Status batas kabupaten | `indicative` |
+| Status batas titik | `indicative` (titik berhasil); `di luar cakupan` (titik gagal) |
+| Request jaringan eksekusi pertama | 77 |
+| Retry 429 | 0 |
+
+Empat titik yang gagal adalah titik contoh di pesisir/laut (`id` 21, 22, 59, 60).
+Barisnya tetap ada di CSV/GeoJSON dengan `error_code = outside_coverage`.
+
+> Screenshot terminal di atas diambil dari **eksekusi ulang**: 77 cache hit dan
+> 0 request jaringan. Eksekusi pertama memakai 77 request jaringan (tetap di
+> bawah batas 30 request/menit karena jeda 2,05 detik).
+
+## Cara menjalankan (≤ 5 menit dari clone)
+
+Prasyarat: Python 3.12+ dan [uv](https://docs.astral.sh/uv/). Sebelum menjalankan,
+daftar di dashboard HI Spatial, verifikasi email, lalu buat API key. API key hanya
+ditampilkan sekali; langsung simpan ke `.env`.
 
 ```bash
-git clone <URL-REPOSITORI>
-cd geospatial-api-client
+git clone https://github.com/dinopinkk0-oss/-M1-Boilerplate-Data-API---Python-pelanggan-peneliti-instansi---Ilma.git
+cd ./-M1-Boilerplate-Data-API---Python-pelanggan-peneliti-instansi---Ilma
 
-# 1. Pasang dependensi (termasuk dev dependency pytest)
+# 1. Pasang dependency
 uv sync
 
-# 2. Siapkan konfigurasi; minta URL & API key sandbox ke mentor lewat private chat
+# 2. Siapkan .env (API key dari dashboard; hanya ditampilkan sekali)
 cp .env.example .env
-# lalu isi:
-# SANDBOX_BASE_URL=https://...
-# API_KEY=...
+# edit .env lalu isi HISPATIAL_API_KEY
+# HISPATIAL_BASE_URL sudah diarahkan ke https://sandbox-api.hispatial.id/v1
 
-# 3. Jalankan pengujian
-uv run pytest
-
-# 4. Jalankan CLI pada contoh input.csv
-uv run geospatial-api-client
-# Output default: output.csv dan output.geojson
+# 3. Jalankan
+uv run main.py --input input_lokasi.csv --kabupaten 34.71
 ```
 
-Alternatif tanpa entry point script:
+Eksekusi pertama memerlukan sekitar **3 menit** karena program menjaga laju
+≈29 request/menit (batas 30/menit). Eksekusi berikutnya memakai cache dan selesai
+dalam hitungan detik. Untuk mengunci rilis secara eksplisit:
 
 ```bash
-uv run python -m geospatial_api_client.cli --input input.csv \
-  --output-csv output.csv --output-geojson output.geojson
+uv run main.py --release 2027.Q1 --kabupaten 34.71
 ```
 
-`.env` sudah masuk `.gitignore`; jangan pernah meng-commit API key. `.env.example`
-hanya berisi nama variabel kosong.
+Opsi lain: `--no-cache`, `--refresh-cache`, `--min-interval`, `--max-retries`,
+`--retry-wait`, `--timeout`, `--log-level`. Lihat `uv run main.py --help`.
 
-## Penggunaan CLI
+### Konfigurasi `.env`
 
-```bash
-uv run geospatial-api-client \
-  --input input.csv \
-  --output-csv output.csv \
-  --output-geojson output.geojson
+```dotenv
+HISPATIAL_BASE_URL=https://sandbox-api.hispatial.id/v1
+HISPATIAL_API_KEY=isi_api_key_di_sini
 ```
 
-Format `input.csv`:
+Nilai opsional: `HISPATIAL_TIMEOUT`, `HISPATIAL_MAX_RETRIES`,
+`HISPATIAL_MIN_INTERVAL`, `HISPATIAL_RETRY_WAIT`, `HISPATIAL_RELEASE`.
 
-```csv
-id,lat,lng
-1,-7.81892,110.3739
+`.env` sudah masuk `.gitignore`. Kode tidak pernah menulis API key ke log,
+output, atau pesan error. `.env.example` hanya berisi placeholder.
+
+## Endpoint yang dipakai
+
+Kontrak acuan: [`docs/openapi.json`](docs/openapi.json) (HI Spatial Geo API v0.3.0).
+
+| Endpoint | Parameter | Fungsi |
+|---|---|---|
+| `GET /releases` | — | Memilih rilis; diambil `version` + `released_at` |
+| `GET /regions/34.71` | `release` | Detail kabupaten/kota, centroid, `has_boundary` |
+| `GET /regions` | `level=3&parent=34.71&page=&limit=500&release=` | Semua kecamatan |
+| `GET /regions` | `level=4&parent=<kecamatan>&page=&limit=500&release=` | Semua desa/kelurahan per kecamatan |
+| `GET /regions/34.71/boundary` | `release` | Hanya dipanggil setelah `has_boundary = true`; mengambil `boundary_status` |
+| `GET /locate` | `lat&lon&release` | Reverse geocoding 60 titik, satu per satu |
+
+Tidak dipakai: `/v1/wilayah/*`, parameter `?geometry=`, `/elevation`,
+`/poi/nearby`. Tugas ini tidak membutuhkan elevasi/POI, dan endpoint lama
+dilarang oleh aturan tugas.
+
+## Output
+
+```
+outputs/
+├── output_lokasi.csv          # 60 baris; kode & nama level 0-4, status batas, rilis
+├── output_lokasi.geojson      # 60 Feature; attribution/disclaimer di level atas
+├── ringkasan_wilayah.json     # jumlah per level/type, % has_boundary, per kecamatan
+├── metadata.json              # rilis, attribution, disclaimer, cek baris, SHA-256
+├── grafik_kelengkapan.html    # grafik % polygon per kecamatan (interaktif)
+└── peta_lokasi.html           # peta titik berhasil/gagal + popup level 0-4
+
+docs/
+├── hasil_terminal.txt/.png    # tangkapan layar hasil terminal
+├── grafik_kelengkapan.png     # tangkapan layar grafik
+└── openapi.json               # kontrak API yang dipakai
 ```
 
-Alur yang dilakukan CLI:
+Kolom penting `output_lokasi.csv`:
 
-1. Membaca `input.csv` (`id`, `lat`, `lng`).
-2. Memanggil `GET /reverse?lat=&lng=` per baris untuk provinsi, kabupaten/kota,
-   dan kecamatan (desa mengikuti respons API, saat ini `null`).
-3. Mengirim koordinat ke `GET /elevation?points=` per batch maksimal 100 titik.
-4. Menulis `output.csv` dan `output.geojson` (FeatureCollection GeoJSON).
-5. Menyertakan `attribution` dari respons API pada kolom CSV, properti fitur,
-   dan field `attribution` di level atas GeoJSON.
+- `id, lat, lon`
+- `level0_code/name/type` … `level4_code/name/type`
+- `matched_level`, `boundary_status`, `release`
+- `status` (`ok`/`gagal`), `error_code`, `error_message`
+- `attribution`, `disclaimer` (diulang per baris agar CSV tetap mandiri)
 
-Kolom `output.csv`:
+Setiap output yang menampilkan data menyertakan `meta.attribution`,
+`meta.disclaimer`, dan status batas:
 
-`id, lat, lng, provinsi_kode, provinsi_nama, kabupaten_kode, kabupaten_nama,
-kecamatan_kode, kecamatan_nama, desa_kode, desa_nama, elevasi, alasan, attribution`
+- terminal: blok **ATRIBUSI, DISCLAIMER, DAN STATUS BATAS**;
+- CSV: kolom `boundary_status`, `attribution`, `disclaimer`;
+- GeoJSON: field level atas + properti tiap fitur;
+- HTML: footer grafik/peta;
+- `metadata.json`: field `attribution`, `disclaimer`, `boundary_status_*`.
 
-Jika koordinat berada di laut/luar Indonesia, `data` bernilai `null` dan
-`meta.alasan` ditulis ke kolom `alasan`. Jika request gagal (HTTP/network error),
-baris tetap ditulis dengan kolom terkait kosong dan alasan kegagalan.
+## Asumsi bentuk respons (sandbox v0.3.0, rilis 2027.Q1)
 
-### Penanganan rate limit (429) dan kuota
+- Respons sukses memuat `data` dan `meta`. `meta.attribution` berupa array,
+  `meta.disclaimer` berupa string.
+- `/regions` mengembalikan `data` (array) + `pagination` (`page`, `limit`, `total`).
+  `parent` hanya menyaring anak langsung, sehingga desa ditelusuri per kecamatan.
+- `/locate` mengembalikan `data.point`, `matched_level`, `boundary_status`, dan
+  `hierarchy` level 0–4. Titik di luar cakupan mengembalikan **HTTP 404**
+  `error.code = outside_coverage` (bukan HTTP 200 `data: null`).
+- `/regions/{code}/boundary` mengembalikan GeoJSON Feature; status batas ada di
+  `data.properties.quality.boundary_status` (`final`/`indicative`). Endpoint ini
+  hanya dipanggil untuk kabupaten/kota yang `has_boundary = true`.
+- Sandbox tidak mengirim header `X-RateLimit-*`, `X-Data-Version`, atau
+  `Retry-After` pada pengamatan ini. Klien tetap membacanya bila ada.
+- Kode wilayah tidak ditemukan / parameter salah menghasilkan HTTP 400
+  `invalid_params`; API key salah menghasilkan HTTP 401 `invalid_key`.
 
-Client membaca header `X-RateLimit-Limit`, `X-RateLimit-Remaining`, dan
-`X-Data-Version` dari setiap respons lalu mencatatnya lewat logging. Untuk HTTP
-429, client menunggu sesuai header `Retry-After` bila ada, atau memakai
-exponential backoff (`1s, 2s, 4s`) hingga 3 kali percobaan ulang
-(`max_retries=3`). Setelah habis, request mengembalikan `None` dan error dicatat.
+## Kuota, 429, dan cache
 
-## Penggunaan client sebagai library
+- Batas resmi: **30 request/menit** dan **5.000 request/bulan** per API key.
+- Klien menjaga jeda minimum **2,05 detik** antar-request (≈29 request/menit).
+- Bila tetap menerima **429**, klien menunggu `Retry-After`; jika header tidak
+  ada, menunggu 60 detik, lalu mengulang (default maksimal 5 percobaan).
+- Setiap respons sukses dan 4xx (kecuali 401) disimpan di `.cache_hispatial/`
+  berdasarkan `base_url + path + params`. Menjalankan ulang tidak mengulang
+  request yang sama.
+- Titik dengan koordinat duplikat hanya di-locate sekali dalam satu eksekusi.
+- Pagination memakai `limit=500` (batas maksimum `/regions`).
 
-```python
-from geospatial_client import GeospatialAPIClient
+## Determinisme
 
-with GeospatialAPIClient() as client:  # membaca .env
-    hasil = client.reverse_geocode(-7.3167, 110.1747)
-    print(client.last_rate_limit)
-```
+Rilis dikunci (`release` dikirim ke semua request), data wilayah diurutkan
+berdasarkan kode, urutan baris CSV mengikuti urutan input, dan cache membuat
+request yang sama tidak diulang. Dua eksekusi dengan rilis yang sama menghasilkan
+angka dan berkas data yang identik:
 
-Konfigurasi juga bisa diberikan langsung (berguna untuk test):
+| Berkas | SHA-256 |
+|---|---|
+| `output_lokasi.csv` | `239f1064253aae9cd3d987078f14364c89a66cfec76d1cb972b1ae29e7be2205` |
+| `output_lokasi.geojson` | `536f3792c47c9ec49d6c220e145d7e0cbcdf8bfae159690a90a0f02f5b44d570` |
+| `ringkasan_wilayah.json` | `b10583dc2d3e3ba7cfaefb136fefac926d6ea21b097c11ff03fcbd64d202e15b` |
 
-```python
-client = GeospatialAPIClient(base_url="https://...", api_key="...")
-```
+Catatan: HTML peta memakai ID internal Leaflet yang dibuat acak oleh `folium`,
+jadi byte HTML peta bisa berbeda antar-jalankan; angka dan berkas data tetap sama.
 
-Fungsi per endpoint:
+## Jawaban pertanyaan pemahaman
 
-- `get_wilayah(level=None, parent=None, page=1, limit=100)` — limit 1–500
-- `get_wilayah_detail(kode, include=None)` — mis. `include="geometry"`
-- `search_wilayah(q, level=None, limit=100)` — `q` minimal 3 karakter
-- `reverse_geocode(lat, lng)`
-- `get_nearby_poi(lat, lng, radius=1000, kategori=None, limit=20)` — radius
-  1–5000 m, limit 1–100
-- `get_elevation(lat=None, lng=None, points=None)` — `points` maksimal 100
-- `get_dataset_metadata()`
+**1. Mengapa penelusuran harus per tingkat?**
+`parent` pada `/regions` hanya mengembalikan **anak langsung**. Desa/kelurahan
+bukan anak langsung kabupaten/kota, melainkan anak kecamatan. Jadi urutannya:
+kabupaten/kota → kecamatan (`level=3`) → desa/kelurahan (`level=4`).
 
-Semua method mengembalikan dict JSON respons, atau `None` jika terjadi error
-HTTP/koneksi. Parameter bernilai `None` tidak dikirim ke API.
+**2. Mengapa rilis harus dikunci?**
+Agar seluruh proses memakai versi data yang sama. `version` diambil dari
+`/releases`, lalu dikirim sebagai `release` ke `/regions` dan `/locate`. Klien juga
+memeriksa `meta.release` pada setiap respons; jika berbeda, proses dihentikan.
+Dengan begitu hasil bisa direproduksi dan dibandingkan antar-waktu.
 
-## Asumsi terhadap kontrak API
+**3. Bagaimana 429 dan kuota ditangani?**
+Program menjaga laju ~29 request/menit. Jika 429 tetap terjadi, klien membaca
+`Retry-After`, menunggu, lalu mengulang. Bila header tidak ada, fallback 60 detik.
+Cache dan deduplikasi koordinat mengurangi request yang tidak perlu.
 
-Kontrak hanya merinci bentuk respons `/reverse` dan format error. Asumsi yang
-dipakai:
+**4. Apa beda `has_boundary` dan `boundary_status`?**
+`has_boundary` menandakan apakah unit wilayah punya polygon. `boundary_status`
+menunjukkan kualitas batas (`final` atau `indicative`). Program memeriksa
+`has_boundary` dulu; boundary hanya diminta untuk unit yang benar-benar punya
+polygon. Pada rilis ini status batas yang diamati adalah `indicative`.
 
-- Respons sukses berbentuk `{ data, meta, attribution }`, error
-  `{ error: { code, message } }`.
-- Error HTTP (400, 401, 404, 429, 5xx) atau kegagalan koneksi dicatat lalu
-  method mengembalikan `None`.
-- Bentuk respons `/wilayah`, `/wilayah/{kode}`, `/wilayah/search`,
-  `/poi/nearby`, `/elevation`, dan `/meta/datasets` belum dirinci.
-- Untuk `/elevation` dengan `points`, CLI mengasumsikan `data` berupa list yang
-  urutannya sama dengan daftar `points`; ekstraktor juga menerima list angka,
-  dict `{elevation|elevasi|elevation_m|value}`, atau list bersarang pada
-  `results`/`points`/`items`.
-- **Format encoding parameter `points` (mis. JSON string, daftar koordinat,
-  atau format lain) belum dikonfirmasi ke mentor.** Client saat ini meneruskan
-  nilai `points` apa adanya ke parameter query sesuai implementasi yang sudah
-  ada, tanpa mengarang format baru. CLI sudah membagi batch per 100 titik, tetapi
-  pemanggilan nyata ke `/elevation` perlu diverifikasi setelah format
-  dikonfirmasi.
+**5. Bagaimana titik gagal diperlakukan?**
+Titik di luar cakupan (mis. laut) tetap ditulis sebagai satu baris dengan
+`status = gagal`, `error_code`, dan `error_message`. Proses lanjut ke titik
+berikutnya. Jumlah baris output selalu sama dengan jumlah baris input (60 = 60).
 
-## Catatan status sandbox
+**6. Mengapa tidak memakai `/v1/wilayah/*` atau `?geometry=`?**
+Aturan tugas melarang endpoint lama tersebut. Kontrak v0.3.0 memakai `/regions`,
+`/locate`, `/releases`, dan `/regions/{code}/boundary`.
 
-Saat pengembangan, `SANDBOX_BASE_URL` di `.env` menunjuk ke layanan yang bukan
-Geospatial API (semua endpoint kontrak mengembalikan HTTP 404, sementara
-`/v1/models` mengembalikan daftar model LLM). Karena itu pengujian berjalan
-dengan mock dan belum ada verifikasi end-to-end ke sandbox. Detailnya dicatat
-di `FEEDBACK.md`. Perbarui `.env` bila mentor memberikan URL sandbox yang benar.
-
-## Pengujian
-
-```bash
-uv run pytest
-```
-
-Test mencakup validasi parameter, pemanggilan tiap endpoint, respons sukses,
-titik di laut (`data: null` + `meta.alasan`), error 400/401/404, kegagalan
-koneksi, retry 429 dengan jeda, batas percobaan ulang, CLI (batch 100 titik,
-output CSV/GeoJSON, attribution), dan context manager.
+**7. Bagaimana hasil dijamin sama saat dijalankan ulang?**
+Rilis dikunci, data diurutkan berdasarkan kode, urutan CSV mengikuti input,
+tidak ada timestamp di berkas data, dan cache mencegah request berulang. Tiga
+berkas data utama memiliki SHA-256 yang sama pada dua eksekusi.
 
 ## Struktur proyek
 
 ```
-src/geospatial_client/       # client HTTP (GeospatialAPIClient)
-src/geospatial_api_client/   # CLI (entry point geospatial-api-client)
-tests/                       # pytest
-input.csv                    # contoh 24 titik
+main.py                 # seluruh program (klien, pagination, 429, tabel, output)
+input_lokasi.csv        # 60 titik contoh (id, lat, lon), termasuk 2 titik laut
+.env.example            # contoh konfigurasi tanpa API key
+pyproject.toml          # dependency: requests, python-dotenv, folium
+uv.lock
+outputs/                # hasil contoh yang ikut di-commit
+docs/                   # screenshot, grafik, openapi.json
+README.md
 ```
+
+## Catatan & batasan
+
+- Data sandbox rilis **2027.Q1** adalah data wilayah nyata dari
+  `cahyadsn/wilayah` + `cahyadsn/wilayah_boundaries`; polygon bersifat
+  **indicative**, bukan referensi legal.
+- Contoh ini memilih Kota Yogyakarta karena semua unitnya punya polygon
+  (100%). Untuk kabupaten/kota lain, grafik akan menunjukkan variasi
+  `has_boundary`.
+- `main.py` tidak memakai endpoint elevasi/POI karena keduanya tidak termasuk
+  Tugas 3 dan tidak ada di kontrak v0.3.0.
+- Jalankan `uv run main.py --help` untuk daftar opsi lengkap.

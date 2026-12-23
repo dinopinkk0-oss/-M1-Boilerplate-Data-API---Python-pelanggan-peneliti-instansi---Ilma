@@ -1,0 +1,225 @@
+INFO: Rilis 2027.Q1 dikunci untuk seluruh proses.
+INFO: Mengambil kecamatan di bawah 34.71 Kota Yogyakarta...
+INFO: [1/14] 34.71.01 Tegalrejo: 4 desa/kelurahan (4 punya polygon)
+INFO: [2/14] 34.71.02 Jetis: 3 desa/kelurahan (3 punya polygon)
+INFO: [3/14] 34.71.03 Gondokusuman: 5 desa/kelurahan (5 punya polygon)
+INFO: [4/14] 34.71.04 Danurejan: 3 desa/kelurahan (3 punya polygon)
+INFO: [5/14] 34.71.05 Gedongtengen: 2 desa/kelurahan (2 punya polygon)
+INFO: [6/14] 34.71.06 Ngampilan: 2 desa/kelurahan (2 punya polygon)
+INFO: [7/14] 34.71.07 Wirobrajan: 3 desa/kelurahan (3 punya polygon)
+INFO: [8/14] 34.71.08 Mantrijeron: 3 desa/kelurahan (3 punya polygon)
+INFO: [9/14] 34.71.09 Kraton: 3 desa/kelurahan (3 punya polygon)
+INFO: [10/14] 34.71.10 Gondomanan: 2 desa/kelurahan (2 punya polygon)
+INFO: [11/14] 34.71.11 Pakualaman: 2 desa/kelurahan (2 punya polygon)
+INFO: [12/14] 34.71.12 Mergangsan: 3 desa/kelurahan (3 punya polygon)
+INFO: [13/14] 34.71.13 Umbulharjo: 7 desa/kelurahan (7 punya polygon)
+INFO: [14/14] 34.71.14 Kotagede: 3 desa/kelurahan (3 punya polygon)
+INFO: Geocoding 10/60 titik...
+INFO: Geocoding 20/60 titik...
+INFO: Geocoding 30/60 titik...
+INFO: Geocoding 40/60 titik...
+INFO: Geocoding 50/60 titik...
+INFO: Geocoding 60/60 titik...
+Input          : input_lokasi.csv (60 baris)
+Base URL       : https://sandbox-api.hispatial.id/v1
+Cache          : .cache_hispatial
+
+==============================================================================
+TUGAS 3 - DATA ANALYST (PYTHON) | HI SPATIAL GEO API
+==============================================================================
+Rilis dikunci       : 2027.Q1 (2026-12-22)
+Kabupaten/kota      : 34.71
+Changelog singkat  : Menambah polygon kecamatan (7.265 dari 7.285) dan desa/kelurahan (83.194 dari 83.762) dari [...]
+Citation rilis     : Kode dan nama wilayah administrasi sesuai Kepmendagri No 300.2.2-2138 Tahun 2025, dihimpun oleh Cahya [...]
+
+Ringkasan jumlah unit per level
++-------+----------------+--------+---------------+-----------+
+| Level | Tipe           | Jumlah | Punya polygon | % polygon |
++-------+----------------+--------+---------------+-----------+
+|     2 | kabupaten/kota |      1 |             1 |    100.0% |
+|     3 | kecamatan      |     14 |            14 |    100.0% |
+|     4 | desa/kelurahan |     45 |            45 |    100.0% |
++-------+----------------+--------+---------------+-----------+
+
+Ringkasan jumlah unit per type
++-----------+--------+
+| Type      | Jumlah |
++-----------+--------+
+| kecamatan |     14 |
+| kelurahan |     45 |
+| kota      |      1 |
++-----------+--------+
+
+Kelengkapan polygon di tingkat kecamatan
++----------+--------------+----------+---------------+-----------+
+| Kode     | Kecamatan    | Desa/Kel | Punya polygon | % polygon |
++----------+--------------+----------+---------------+-----------+
+| 34.71.01 | Tegalrejo    |        4 |             4 |    100.0% |
+| 34.71.02 | Jetis        |        3 |             3 |    100.0% |
+| 34.71.03 | Gondokusuman |        5 |             5 |    100.0% |
+| 34.71.04 | Danurejan    |        3 |             3 |    100.0% |
+| 34.71.05 | Gedongtengen |        2 |             2 |    100.0% |
+| 34.71.06 | Ngampilan    |        2 |             2 |    100.0% |
+| 34.71.07 | Wirobrajan   |        3 |             3 |    100.0% |
+| 34.71.08 | Mantrijeron  |        3 |             3 |    100.0% |
+| 34.71.09 | Kraton       |        3 |             3 |    100.0% |
+| 34.71.10 | Gondomanan   |        2 |             2 |    100.0% |
+| 34.71.11 | Pakualaman   |        2 |             2 |    100.0% |
+| 34.71.12 | Mergangsan   |        3 |             3 |    100.0% |
+| 34.71.13 | Umbulharjo   |        7 |             7 |    100.0% |
+| 34.71.14 | Kotagede     |        3 |             3 |    100.0% |
++----------+--------------+----------+---------------+-----------+
+Total: 60/60 unit punya polygon (100.0%).
+
+Tabel reverse geocoding (level 0-4; kode lengkap ada di CSV)
++----+-----------+------------+-----------+-----------------+------------------+--------------+------------------+------------+--------------------+
+| ID | Lat       | Lon        | L0 Negara | L1 Provinsi     | L2 Kab/Kota      | L3 Kecamatan | L4 Desa/Kel      | Batas      | Status             |
++----+-----------+------------+-----------+-----------------+------------------+--------------+------------------+------------+--------------------+
+| 1  | -7.818920 | 110.373900 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 2  | -7.818950 | 110.375300 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 3  | -7.817560 | 110.373700 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 4  | -7.816800 | 110.375800 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 5  | -7.819720 | 110.377600 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Umbulharjo   | Sorosutan        | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 6  | -7.820520 | 110.374700 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 7  | -7.819420 | 110.373800 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 8  | -7.816100 | 110.372600 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 9  | -7.861150 | 110.357000 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Panggungharjo    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 10 | -7.860180 | 110.356300 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Panggungharjo    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 11 | -7.862110 | 110.358500 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Panggungharjo    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 12 | -7.861820 | 110.355900 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Panggungharjo    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 13 | -7.862630 | 110.355900 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Timbulharjo      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 14 | -7.861730 | 110.359000 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Panggungharjo    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 15 | -7.859310 | 110.355500 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Panggungharjo    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 16 | -7.862530 | 110.353700 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Sewon        | Timbulharjo      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 17 | -7.937820 | 110.452200 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Dlingo       | Muntuk           | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 18 | -7.912760 | 110.455600 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Dlingo       | Muntuk           | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 19 | -7.961730 | 110.453300 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Dlingo       | Dlingo           | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 20 | -7.927750 | 110.405700 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Imogiri      | Girirejo         | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 21 | -8.085860 | 110.253100 | -         | -               | -                | -            | -                | di luar    | GAGAL              |
+|    |           |            |           |                 |                  |              |                  | cakupan    | (outside_coverage) |
+| 22 | -8.180520 | 110.373000 | -         | -               | -                | -            | -                | di luar    | GAGAL              |
+|    |           |            |           |                 |                  |              |                  | cakupan    | (outside_coverage) |
+| 23 | -7.778520 | 110.248700 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Moyudan      | Sumberagung      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 24 | -7.891410 | 110.254600 | Indonesia | Daerah Istimewa | Kabupaten Kulon  | Lendah       | Ngentakrejo      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      | Progo            |              |                  |            |                    |
+| 25 | -7.630360 | 110.420100 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Pakem        | Hargobinangun    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 26 | -7.818920 | 110.373900 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Brontokusuman    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 27 | -7.781634 | 110.341626 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Gamping      | Banyuraden       | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 28 | -7.803498 | 110.354509 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Ngampilan    | Notoprajan       | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 29 | -7.775812 | 110.383985 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 30 | -7.766469 | 110.345651 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Gamping      | Trihanggo        | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 31 | -7.794685 | 110.341937 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Kasihan      | Ngestiharjo      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 32 | -7.806882 | 110.372848 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Gondomanan   | Prawirodirjan    | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 33 | -7.818408 | 110.352924 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mantrijeron  | Gedongkiwo       | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 34 | -7.781007 | 110.375421 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Gondokusuman | Terban           | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 35 | -7.806774 | 110.378302 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mergangsan   | Wirogunan        | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 36 | -7.771434 | 110.340422 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Gamping      | Nogotirto        | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 37 | -7.771651 | 110.385379 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 38 | -7.799585 | 110.350106 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Wirobrajan   | Pakuncen         | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 39 | -7.762567 | 110.361879 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Mlati        | Sinduadi         | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 40 | -7.814435 | 110.346287 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Kasihan      | Ngestiharjo      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 41 | -7.769150 | 110.379242 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 42 | -7.771572 | 110.387433 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 43 | -7.787826 | 110.403253 | Indonesia | Daerah Istimewa | Kabupaten Bantul | Banguntapan  | Banguntapan      | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 44 | -7.797288 | 110.375883 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Pakualaman   | Purwokinanti     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 45 | -7.770236 | 110.380204 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 46 | -7.768298 | 110.377528 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 47 | -7.777726 | 110.342979 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Gamping      | Nogotirto        | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 48 | -7.806326 | 110.358810 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Kraton       | Kadipaten        | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 49 | -7.815212 | 110.355131 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mantrijeron  | Gedongkiwo       | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 50 | -7.813940 | 110.358068 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Mantrijeron  | Suryodiningratan | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 51 | -7.781859 | 110.363714 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Jetis        | Cokrodiningratan | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 52 | -7.797789 | 110.353618 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Wirobrajan   | Pakuncen         | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 53 | -7.803981 | 110.400883 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Kotagede     | Rejowinangun     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 54 | -7.781118 | 110.379594 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Gondokusuman | Terban           | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 55 | -7.809732 | 110.387393 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Umbulharjo   | Warungboto       | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 56 | -7.810196 | 110.364665 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Kraton       | Panembahan       | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 57 | -7.760629 | 110.381600 | Indonesia | Daerah Istimewa | Kabupaten Sleman | Depok        | Caturtunggal     | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 58 | -7.786583 | 110.384500 | Indonesia | Daerah Istimewa | Kota Yogyakarta  | Gondokusuman | Demangan         | indicative | OK                 |
+|    |           |            |           | Yogyakarta      |                  |              |                  |            |                    |
+| 59 | 0.000000  | 0.000000   | -         | -               | -                | -            | -                | di luar    | GAGAL              |
+|    |           |            |           |                 |                  |              |                  | cakupan    | (outside_coverage) |
+| 60 | -8.500000 | 110.000000 | -         | -               | -                | -            | -                | di luar    | GAGAL              |
+|    |           |            |           |                 |                  |              |                  | cakupan    | (outside_coverage) |
++----+-----------+------------+-----------+-----------------+------------------+--------------+------------------+------------+--------------------+
+
+==============================================================================
+ATRIBUSI, DISCLAIMER, DAN STATUS BATAS
+==============================================================================
+Sumber data : Kode dan data wilayah: cahyadsn/wilayah (Cahya DSN, MIT), sesuai Kepmendagri No 300.2.2-2138 Tahun 2025
+Sumber data : Polygon wilayah: cahyadsn/wilayah_boundaries (Cahya DSN, MIT), simplified
+Disclaimer  : Data is informational and is not an official legal reference for administrative boundaries. The authoritative reference is the applicable regulation (Permendagri).
+Status batas kabupaten : indicative
+Status batas titik     : di luar cakupan, indicative
+Rilis data             : 2027.Q1
+
+KUOTA & KINERJA
+Header kuota : tidak dikirim sandbox; jeda lokal 2.05 detik/request untuk menjaga batas 30/menit.
+Request jaringan: 0; cache hit: 77; retry 429: 0
+==============================================================================
+OUTPUT
+  CSV        : outputs/output_lokasi.csv
+  GeoJSON    : outputs/output_lokasi.geojson
+  Ringkasan  : outputs/ringkasan_wilayah.json
+  Metadata   : outputs/metadata.json
+  Grafik     : outputs/grafik_kelengkapan.html
+  Peta       : outputs/peta_lokasi.html
+
+Cek jumlah baris: input=60 output=60 (SAMA)
+SHA-256 CSV     : 239f1064253aae9cd3d987078f14364c89a66cfec76d1cb972b1ae29e7be2205
+SHA-256 GeoJSON : 536f3792c47c9ec49d6c220e145d7e0cbcdf8bfae159690a90a0f02f5b44d570
+SHA-256 ringkasan: b10583dc2d3e3ba7cfaefb136fefac926d6ea21b097c11ff03fcbd64d202e15b
